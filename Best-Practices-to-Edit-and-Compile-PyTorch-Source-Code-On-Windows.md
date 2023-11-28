@@ -4,7 +4,7 @@
 * [Prerequisites](#Prerequisites)
 	* [(Optional) CUDA](#Optional-Cuda)
 	* [(Optional) Other Tools](#Optional-Other-Tools)
-	* [MSVC - Build Tools](#MSVC--Build-Tools)
+	* [MSVC - Build Tools](#msvc---build-tools)
 	* [Ninja](#Ninja)
 	* [Python](#Python)
 	* [Source Code](#Source-Code)
@@ -71,7 +71,7 @@ After installation, you can open `Visual Studio Installer` and install `Desktop 
 
 **Option 1:** Use `Ninja` executable from `Desktop Development with C++` workload
 
-If you followed [MSVC - Build Tools](#MSVC--Build-Tools), `Ninja` should be already under build tools installation folder.
+If you followed [MSVC - Build Tools](#msvc---build-tools), `Ninja` should be already under build tools installation folder.
 
 If you've `Visual Studio 2022` or `Visual Studio 2019`: </br> `Ninja` should be already under your Visual Studio folder:
 > `{VSPATH}\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe`
@@ -273,7 +273,7 @@ After the opening source code folder, Visual Studio should automatically detect 
    }
    ```
 
-2. In the `Status Bar` at bottom, select `Debug` as build variant and desired `toolkit` based on [MSVC - Build Tools](#MSVC--Build-Tools) setup.
+2. In the `Status Bar` at bottom, select `Debug` as build variant and desired `toolkit` based on [MSVC - Build Tools](#msvc---build-tools) setup.
 
    ![Status Bar](https://github.com/pytorch/pytorch/assets/148207261/e4db93df-30f2-4ed3-b644-81a159579a30)
 
