@@ -1,6 +1,6 @@
 ## Development Setup
 
-Please see [[Developer Environment Setup]]
+Please see [Developer Environment Setup](https://github.com/pytorch/pytorch/wiki/Developer-Environment-Prerequisites)
 
 For fb employees, please read through [this](https://www.internalfb.com/intern/wiki/PyTorch/PyTorchDev/Workflow/PyTorch_environment_setup/) as well.
 
