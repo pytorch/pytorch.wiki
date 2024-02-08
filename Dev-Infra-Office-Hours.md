@@ -16,6 +16,6 @@ We're responsible for areas like:
 If you have any questions, frustrations, or other feedback, please join our office hours!  We would love to hear from you!
 
 ## There will be no office hours on
-- November 24, 2023
-- December 22, 2023
-- December 29, 2023
+- ~November 24, 2023~
+- ~December 22, 2023~
+- ~December 29, 2023~
