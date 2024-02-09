@@ -6,18 +6,21 @@ Fork the PyTorch repository to your Github account and create a local clone.
 1. When asked where to fork the repository, choose to fork it to your username.
 1. Your fork will be created at `https://github.com/<username>/pytorch`.
 1. Clone your GitHub fork (replace `<username>` with your username):
-    ```
+    ```bash
     git clone https://github.com/<username>/pytorch.git
     cd pytorch
     ```
 1. (optional) Add an `upstream` remote to stay in sync with the main repo. 
+    ```bash
+    git remote add upstream https://github.com/pytorch/pytorch.git
+    git remote -v
     ```
-    $ git remote add upstream https://github.com/pytorch/pytorch
-    $ git remote -v
-    > origin    https://github.com/<username>/pytorch.git (fetch)
-    > origin    https://github.com/<username>/pytorch.git (push)
-    > upstream  https://github.com/pytorch/pytorch.git (fetch)
-    > upstream  https://github.com/pytorch/pytorch.git (push)
+    You should see these remote branches being tracked:
+    ```
+    origin    https://github.com/<username>/pytorch.git (fetch)
+    origin    https://github.com/<username>/pytorch.git (push)
+    upstream  https://github.com/pytorch/pytorch.git (fetch)
+    upstream  https://github.com/pytorch/pytorch.git (push)
     ```
 Remember to always push changes to `origin` (your fork)!
 
