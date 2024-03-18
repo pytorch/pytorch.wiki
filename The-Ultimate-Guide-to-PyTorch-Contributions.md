@@ -14,8 +14,8 @@ Thank you for considering contributing to PyTorch. The contribution process for 
 ## All the ways to contribute
 There are many ways to contribute to the PyTorch project, and we value them all. Most open source contributors start with small improvements, and ramp up the scale of their work as they become more familiar with the project and the community. Here are some pathways to becoming a PyTorch contributor, listed in no particular order:
 
-<details>
 <summary><h3><b>Community Discussions</b></h3></summary>
+<details>
 PyTorch has an active community of users, researchers, and developers. We tend to congregate on the <a href="https://discuss.pytorch.org">PyTorch User Forum</a> and <a href="https://dev-discuss.pytorch.org">PyTorch Developer Forum</a>. Participating in conversations here is a great way to learn about PyTorch and contribute your expertise to the community. 
 <br> 
 PyTorch developers also engage in discussions around design and feature-level changes at the PyTorch RFC repo and Slack channel (<a href="Sharing-design-documents-for-discussion">read more</a>).
