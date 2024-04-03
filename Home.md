@@ -8,7 +8,6 @@ Welcome to the PyTorch developer's wiki!
 
 ## Contributing
 * [[The Ultimate Guide to PyTorch Contributions]]
-
 ## User docs
 * [Release notes](https://github.com/pytorch/pytorch/releases)
 * [PyTorch Versions](PyTorch-Versions)
