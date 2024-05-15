@@ -346,6 +346,8 @@ Set the environment variable `TORCH_LOGS="onnx_diagnostics"` to capture detailed
 
 https://github.com/pytorch/pytorch/issues/116684
 
+Pre-dispatch may skip functionalization
+
 ## Features
 
 ### Quantized model export
