@@ -13,7 +13,7 @@ due to the nature of the PyTorch code.
 - [Documenting a module](#documenting-a-module)
 - [Documenting a class](#documenting-a-class)
 - [Documenting a function](#documenting-a-function)
-- [Documenting Deprecated Methods](#documenting-deprecated-method)
+- [Documenting deprecated methods](#documenting-deprecated-method)
 - [See Also](#see-also)
 
 # Tooling
@@ -219,7 +219,9 @@ def add(x, y):
 ```
 
 Typically, you would include a function into module description with autosummary as described above.
-Documenting deprecated methods
+
+# Documenting deprecated methods
+
 When a function, method, or class is deprecated, it's important to clearly document this in the docstring. This helps users understand that they should avoid using the deprecated callable, and it provides information about alternatives.
 
 Here are some guidelines for documenting deprecated callable:
