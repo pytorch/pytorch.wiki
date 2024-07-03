@@ -13,6 +13,6 @@ Read through [the functorch whirlwind tour](https://pytorch.org/functorch/stable
 
 Read through https://github.com/pytorch/pytorch/blob/master/functorch/writing_batching_rules.md
 
-## Try out the vmap Onboarding Lab
+## Next: Try out the vmap Onboarding Lab
 
-[[vmap-onboarding-lab]]
+Unit 8: function transforms/Training Loops (Optional) - [[vmap-onboarding-lab]]
