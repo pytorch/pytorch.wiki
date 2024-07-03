@@ -75,4 +75,4 @@ ghstack
 Did you run `git pull upstream viable/strict` instead of `git pull --rebase upstream viable/strict` and regret it? See https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/
 
 ## Next
-Unit 1: PyTorch Basics - [PyTorch Workflow Cheatsheet](https://github.com/pytorch/pytorch/wiki/PyTorch-Workflow-Cheatsheet)
+Unit 1: PyTorch Basics - [Learn about where and how PyTorch is used](https://github.com/pytorch/pytorch/wiki/PyTorch-Basics#learn-about-how-to-use-pytorch)
