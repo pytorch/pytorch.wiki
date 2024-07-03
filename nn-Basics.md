@@ -15,3 +15,6 @@ Read through the following links:
 
 ## How to author and test a module in PyTorch
 Work through the [[lab|Module-Onboarding-Lab]].
+
+## Next
+Unit 5: torch.nn - [[C++|Cpp-API-Quick-Walkthrough]]
