@@ -35,4 +35,4 @@ See https://www.dropbox.com/s/3350s3qfy8rpm5a/CUDA_presentation.key?dl=0 for hig
 Goto N1023015 to do TensorIterator cuda perf lab
 
 ## Next
-Unit 7: Data (Optional) - [[Data|Data-Basics]]
+Unit 7: Data (Optional) - [[Data Basics|Data-Basics]]
