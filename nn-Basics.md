@@ -17,4 +17,4 @@ Read through the following links:
 Work through the [[lab|Module-Onboarding-Lab]].
 
 ## Next
-Unit 5: torch.nn - [[C++|Cpp-API-Quick-Walkthrough]]
+Unit 5: torch.nn - [[C++ API quick code walkthrough|Cpp-API-Quick-Walkthrough]]
