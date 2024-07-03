@@ -44,3 +44,6 @@ each of the wrappers above.
 * `torch/overrides.py` - add override lambda here (used by `test/test_overrides.py`)
 * `torch/nn/functional.pyi.in` - add skeleton signature here (used by mypy)
 * ??? - other updates may be needed to pass all CI checks & tests
+
+## Next
+Unit 6: CUDA basics - [[CUDA-basics]]
