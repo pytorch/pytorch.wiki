@@ -58,3 +58,6 @@ There are two types of extensions, really:
 
 
 ~~Things like TorchVision use C++ extensions to add new kernels in their packages~~.
+
+## Next
+Unit 5: torch.nn - [Modules Lab](https://github.com/pytorch/pytorch/wiki/Module-Onboarding-Lab)
