@@ -45,5 +45,6 @@ You can then add an OpInfo entry (in [common_methods_invocations.py](../blob/mas
 
 Once testing is working fine with the Composite version, you can replace it with an Explicit version and add an entry in “derivatives.yaml" to specify this gradient.
 
-
+## Next
+Unit 4: Dispatcher, Structured Kernels, and Codegen - [[Dispatcher and Python bindings|PyTorch-dispatcher-walkthrough]]
 
