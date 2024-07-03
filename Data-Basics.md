@@ -87,3 +87,6 @@ Expected features:
 
 ### Lab for DataLoader and DataPipe
 Goto N1222094 for Data Lab
+
+## Next
+Unit 8: function transforms/Training Loops (Optional) - [[vmap|vmap-basics]]
