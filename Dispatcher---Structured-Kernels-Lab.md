@@ -111,3 +111,6 @@ If you’re interested, and for a great overview to benchmarking in PyTorch, see
 You’ll see a very large speedup - that’s mostly because we’re measuring with very small tensors, so much of the time taken is from framework overhead - i.e. the (lack of) use of the dispatcher.
 
 Send the task owner your wall-clock times and/or instruction count measurements (you can just include the total counts, not the function call tree breakdown) - you’re done!
+
+## Next
+Unit 5: torch.nn - [[nn|nn-Basics]], [[C++|Cpp-API-Quick-Walkthrough]
