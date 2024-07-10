@@ -41,7 +41,7 @@ VSCode's remote SSH extension works with both Linux and Windows CI machines. Add
 ```
 
 ## Linux
-Once you are connected through ssh, you may need to enter a docker container. Run `docker ps` to check if there are any docker containers running. Note that your CI job might be in the process of initiating a docker container, which means it will not show up yet. It is best to wait until the CI job reaches a step where it is building pytorch or running pytorch tests. If the job does have a docker container, run `docker exec -it CONTAINER_ID /bin/bash` to connect to it.
+Once you are connected through ssh, you may need to enter a docker container. Run `docker ps` to check if there are any docker containers running. Note that your CI job might be in the process of initiating a docker container, which means it will not show up yet. It is best to wait until the CI job reaches a step where it is building pytorch or running pytorch tests. If the job does have a docker container, run `docker exec -it CONTAINER_ID /bin/bash` to connect to it (or simply run `docker exec -it $(docker ps | awk 'NR==2 {print $1}') /bin/bash` directly to parse the CONTAINER_ID).
 
 Now you can find the pytorch working directory, which could be ~/workspace or ~/project, and run commands locally to debug the failure.
 
