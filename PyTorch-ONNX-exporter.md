@@ -360,3 +360,7 @@ Pre-dispatch may skip functionalization
 
 To support quantized model export, we need to unpack the quantized tensor inputs and the PackedParam weights (<https://github.com/pytorch/pytorch/pull/69232>). We construct through `TupleConstruct` to have a 1-to-1 input mapping,
 so that we can use `replaceAllUsesWith` API for its successors. In addition, we support quantized namespace export, and the developers can add more symbolics for quantized operators conveniently in the current framework.
+
+## Test dependencies
+
+Can be updated in https://github.com/pytorch/pytorch/blob/main/.ci/docker/common/install_onnx.sh
