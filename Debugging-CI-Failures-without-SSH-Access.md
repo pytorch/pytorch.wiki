@@ -9,3 +9,7 @@
 
 Notes:
 Tests are usually run through `pytest <test file>.py -k <test name>` or `python <test file>.py -k <test name>`
+
+## Additional resources
+* [Debugging using with ssh for Github Actions](https://github.com/pytorch/pytorch/wiki/Debugging-using-with-ssh-for-Github-Actions)
+* [Dev Infra Office Hours](https://github.com/pytorch/pytorch/wiki/Dev-Infra-Office-Hours)
