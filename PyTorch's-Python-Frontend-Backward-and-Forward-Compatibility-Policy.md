@@ -63,7 +63,31 @@ A version of PyTorch is "forwards compatible (FC)" with future versions if progr
 
 This is a very technical case that is unlikely to come up for most users, especially users who don't use nightly builds, build from source, or use torchscript. Conceptually PyTorch tries to support a two-week torchscript FC window which allows PyTorch users leeway when updating multiple systems using PyTorch. For instance if a company has one system to train PyTorch models and another that runs them using torchscript, then this allows the the version of PyTorch running models to be up to two weeks older than the version that trains them.
 
-Note that adding a new keyword argument with a default value to an operation should never be FC-breaking (or BC-breaking, per above). 
+Note that adding a new keyword argument with a default value to an operation should never be FC-breaking (or BC-breaking, per above). However, adding a default value to Python frontend code which is passed to an underlying operator is FC breaking.  For example, if we have:
+
+```
+def foobar(x: Tensor):
+  return torch._C._foobar(x)
+```
+
+Then changing this to:
+
+```
+def foobar(x: Tensor, new_flag: int = 0):
+  return torch._C._foobar(x, new_flag)
+```
+
+Is FC breaking, because even if `torch._C._foobar` defaulted `new_flag` as well, you are passing it explicitly and will trigger an error.  In this case, it is best to do something like:
+
+```
+def foobar(x: Tensor, new_flag: Optional[int] = None):
+  if new_flag is None:
+    return torch._C._foobar(x)
+  else:
+    return torch._C._foobar(x, new_flag)
+```
+
+Or first commit the change to `torch._C._foobar`, wait the two week FC window, and then update the Python `foobar`.
 
 # Example Changes
 
