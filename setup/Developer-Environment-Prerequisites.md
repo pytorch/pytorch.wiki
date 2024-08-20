@@ -14,7 +14,7 @@ If you want to compile with CUDA support, install the following (note that CUDA 
 - [NVIDIA cuDNN](https://developer.nvidia.com/cudnn) v8 or above
 - [Compiler](https://gist.github.com/ax3l/9489132) compatible with CUDA
 
-Note: You could refer to the [cuDNN Support Matrix](https://docs.nvidia.com/deeplearning/cudnn/pdf/cuDNN-Support-Matrix.pdf) for cuDNN versions with the various supported CUDA, CUDA driver and NVIDIA hardware
+Note: You could refer to the [cuDNN Support Matrix](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/support-matrix.html) for cuDNN versions with the various supported CUDA, CUDA driver and NVIDIA hardware
 
 ### (optional) ROCm Support
 If you want to compile with ROCm support, install
