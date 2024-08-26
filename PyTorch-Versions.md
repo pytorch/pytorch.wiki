@@ -5,6 +5,7 @@ libraries.
 
 |[PyTorch Version](https://pypi.org/project/torch/)	|[torchvision](https://pypi.org/project/torchvision/)	|[torchtext](https://pypi.org/project/torchtext/)	|[torchaudio](https://pypi.org/project/torchaudio/)	|PyTorch Release Date	|
 |---	|---	|---	|---	|---
+|2.4.0  |0.19.9 |0.18.0 |2.4.0 |07/24/2024  |
 |2.3.0  |0.18.0 |0.18.0 |2.3.0 |04/24/2024  |
 |2.2.0  |0.17.0 |0.17.0 |2.2.0 |01/30/2024  |
 |2.1.0  |0.16.0 |0.16.0 |2.1.0 |10/04/2023  |
