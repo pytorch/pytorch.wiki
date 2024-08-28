@@ -4,6 +4,8 @@ Updated on: 8/30/22
 
 Please report any buggy instances to @pytorch/pytorch-dev-infra asynchronously or join our [Office Hours](https://github.com/pytorch/pytorch/wiki/Dev-Infra-Office-Hours) to give in-person feedback or get in-person help!
 
+The code can be found at https://github.com/pytorch/test-infra/tree/main/torchci/lib/bot.
+
 # PyTorchBot Help
 ```
 usage: @pytorchbot [-h] {merge,revert,rebase,label,drci} ...
