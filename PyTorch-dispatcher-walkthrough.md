@@ -24,7 +24,7 @@ Each Tensor has a DispatchKeySet
     * Union all the dispatch keys in the Tensor
     * Union some global dispatch keys (just BackendSelect*)
     * Union a set of “Local Include” keys. These are usually set in a thread-local way
-    * Remove a set of “Local Exclude keys”. This is usually set in a thread-local way
+    * Remove a set of “Local Exclude” keys. This is usually set in a thread-local way
 * The code for that lives [here](https://github.com/pytorch/pytorch/blob/65f33ec85c2a7d8fb9bf582017d3170bf89e6c12/aten/src/ATen/core/dispatch/DispatchKeyExtractor.h#L23).
 * Once we have our final key set, we pick the first dispatch key.
 
