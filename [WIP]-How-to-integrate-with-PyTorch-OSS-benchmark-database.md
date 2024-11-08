@@ -1,7 +1,7 @@
 Your benchmark result needs to be a list in the following format.  All fields are optional unless specified otherwise.
 
 ```
-// The list of all benchmark metric
+// The list of all benchmark metrics
 [
   {
     // Information about the benchmark that runs
