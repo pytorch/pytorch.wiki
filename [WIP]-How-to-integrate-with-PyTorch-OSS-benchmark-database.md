@@ -3,7 +3,6 @@ Your benchmark result needs to be a list in the following format.  All fields ar
 ```
 // The list of all benchmark metric
 [
-  // 1st metric
   {
     // Information about the benchmark that runs
     benchmark: Tuple(
@@ -39,9 +38,8 @@ Your benchmark result needs to be a list in the following format.  All fields ar
     },
   },
 
-  // 2nd metric
   {
-    ...
+    ... Same structure as the first record
   },
   ...
 ]
