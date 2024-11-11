@@ -1,4 +1,4 @@
-Your benchmark result needs to be a list in the following format.  All fields are optional unless specified otherwise.
+Your benchmark result needs to be a list of metrics in the following format.  All fields are optional unless specified otherwise.
 
 ```
 // The list of all benchmark metrics
