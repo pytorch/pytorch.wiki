@@ -105,4 +105,5 @@ jobs:
        with:
          benchmark-results-dir: ${{ runner.temp }}/benchmark-results
          dry-run: false
+         schema-version: v3
 ```
