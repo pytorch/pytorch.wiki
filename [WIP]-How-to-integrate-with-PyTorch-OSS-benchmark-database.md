@@ -1,6 +1,6 @@
 ## Output format
 
-Your benchmark result needs to be a list of metrics in the following format.  All fields are optional unless specified otherwise.
+Your benchmark results need to be a list of metrics in the following format.  All fields are optional unless specified otherwise.
 
 ```
 // The list of all benchmark metrics
@@ -45,4 +45,64 @@ Your benchmark result needs to be a list of metrics in the following format.  Al
   },
   ...
 ]
+```
+
+## Run the benchmark and upload the results
+
+### Prerequisites
+
+1. Reach out to PyTorch Dev Infra team (poc @huydhn) to create a GitHub environment with permission to write to S3.  The environment is called `upload-benchmark-results` by default
+
+### A sample job
+
+```
+name: A sample benchmark job that runs on all main commits
+on:
+  push:
+    - main
+
+jobs:
+  benchmark:
+    runs-on: linux.2xlarge
+    environment: upload-benchmark-results  // The required environment to access S3
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::308535385114:role/gha_workflow_upload-benchmark-results
+          # The max duration enforced by the server side
+          role-duration-seconds: 18000
+          aws-region: us-east-1
+
+      - name: Run your own benchmark logic
+        shell: bash
+        run: |
+          set -eux
+
+          # Run your benchmark script and write the result to benchmark-results.json whose format is defined in the previous section
+          python run_my_benchmark_script.py > ${{ runner.temp }}/benchmark-results/benchmark-results.json
+
+          # It's also ok to write the results into multiple JSON files, for example
+          python run_my_benchmark_script.py --output-dir ${{ runner.temp }}/benchmark-results
+
+      // This step is optional, this is to keep the results as artifacts on S3 in case we want to backfill it
+      - name: Upload the benchmark results to S3
+        uses: seemethere/upload-artifact-s3@v5
+        with:
+          s3-bucket: gha-artifacts
+          s3-prefix: |
+            ${{ env.REPOSITORY }}/${{ github.run_id }}/artifacts
+          if-no-files-found: error
+          path: ${{ runner.temp }}/benchmark-results
+
+     - name: Upload the benchmark results to OSS benchmark database for the dashboard
+       uses: pytorch/test-infra/.github/actions/upload-benchmark-results@main
+       with:
+         benchmark-results-dir: ${{ runner.temp }}/benchmark-results
+         dry-run: false
 ```
