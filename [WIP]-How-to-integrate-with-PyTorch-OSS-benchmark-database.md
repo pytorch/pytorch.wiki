@@ -4,7 +4,7 @@ Your benchmark result needs to be a list in the following format.  All fields ar
 // The list of all benchmark metrics
 [
   {
-    // Information about the benchmark that runs
+    // Information about the benchmark
     benchmark: Tuple(
       name,  // Required. The name of the benchmark
       mode,  // Training or inference
@@ -12,7 +12,7 @@ Your benchmark result needs to be a list in the following format.  All fields ar
       extra_info: {},  // Any additional information about the benchmark
     ),
 
-    // Information about the specific model or the test that runs
+    // Information about the model or the test
     model: Tuple (
       name,  // Required. The model or the test name
       type,  // Additional information, for example is this a HF model or a micro-benchmark custom layer
