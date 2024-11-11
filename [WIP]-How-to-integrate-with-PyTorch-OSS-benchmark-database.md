@@ -64,7 +64,7 @@ on:
 jobs:
   benchmark:
     runs-on: linux.2xlarge
-    environment: upload-benchmark-results  // The required environment to access S3
+    environment: upload-benchmark-results  // The environment has write access S3 to upload the results
     permissions:
       id-token: write
       contents: read
@@ -90,7 +90,7 @@ jobs:
           # It's also ok to write the results into multiple JSON files, for example
           python run_my_benchmark_script.py --output-dir ${{ runner.temp }}/benchmark-results
 
-      // This step is optional, this is to keep the results as artifacts on S3 in case we want to backfill it
+      // This step is optional, this is to keep the results as artifacts on S3 in case we want to backfill it later
       - name: Upload the benchmark results to S3
         uses: seemethere/upload-artifact-s3@v5
         with:
