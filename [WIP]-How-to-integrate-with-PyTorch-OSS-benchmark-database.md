@@ -1,3 +1,5 @@
+## Output format
+
 Your benchmark result needs to be a list of metrics in the following format.  All fields are optional unless specified otherwise.
 
 ```
