@@ -66,7 +66,7 @@ On Azure Linux:
 sudo dnf install glibc-devel kernel-headers
 ```
 
-Then see the instructions in PyTorch's [README](https://github.com/pytorch/pytorch/blob/main/README.md).
+Then see the instructions in PyTorch's [README](https://github.com/pytorch/pytorch/blob/main/README.md#from-source).
 
 #### Optional build tips
 
