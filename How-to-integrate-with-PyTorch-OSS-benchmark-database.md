@@ -91,5 +91,43 @@ jobs:
 ### A sample job on non-AWS runners
 
 ```
-TODO
+name: A sample benchmark job that runs on all main commits
+on:
+  push:
+    - main
+
+jobs:
+  benchmark:
+    runs-on: linux.rocm.gpu.2  // An example non-AWS runner
+    environment: upload-benchmark-results  // The environment has write access S3 to upload the results
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Authenticate with AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::308535385114:role/gha_workflow_upload-benchmark-results
+          # The max duration enforced by the server side
+          role-duration-seconds: 18000
+          aws-region: us-east-1
+
+      - name: Run your own benchmark logic
+        shell: bash
+        run: |
+          # Run your benchmark script and write the result to benchmark-results.json whose format is defined in the previous section
+          python run_my_benchmark_script.py > ${{ runner.temp }}/benchmark-results/benchmark-results.json
+
+          # It's also ok to write the results into multiple JSON files, for example
+          python run_my_benchmark_script.py --output-dir ${{ runner.temp }}/benchmark-results
+
+     - name: Upload the benchmark results to OSS benchmark database for the dashboard
+       uses: pytorch/test-infra/.github/actions/upload-benchmark-results@main
+       with:
+         benchmark-results-dir: ${{ runner.temp }}/benchmark-results
+         dry-run: false
+         schema-version: v3
+         github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
