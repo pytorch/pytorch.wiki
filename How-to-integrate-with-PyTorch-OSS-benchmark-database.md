@@ -51,7 +51,7 @@ Your benchmark results need to be a list of metrics in the following format.  Al
 
 ### Prerequisites
 
-1. If you are using PyTorch AWS self-hosted runners, they already have the permission to upload the benchmark results. No need to do anything else.
+1. If you are using PyTorch AWS self-hosted runners, they already have the permission to upload the benchmark results. No need to prepare anything else.
 1. If you are using something else (non-AWS), for example ROCm runners. Please reach out to PyTorch Dev Infra team (poc @huydhn) to create a GitHub environment with permission to write to S3.  The environment is called `upload-benchmark-results`.  For example, https://github.com/pytorch/executorch/blob/main/.github/workflows/android-perf.yml#L253-L259
 
 ### A sample job on AWS self-hosted runners
