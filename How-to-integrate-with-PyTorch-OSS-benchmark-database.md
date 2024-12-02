@@ -47,7 +47,7 @@ Your benchmark results need to be a list of metrics in the following format.  Al
 ]
 ```
 
-Note that the outer list is optional. Writing JSON record one per line ([JSONEachRow](https://clickhouse.com/docs/en/interfaces/formats#jsoneachrow)) is also accepted.
+Note that the JSON list is optional. Writing JSON record one per line ([JSONEachRow](https://clickhouse.com/docs/en/interfaces/formats#jsoneachrow)) is also accepted.
 
 ## Run the benchmark and upload the results
 
