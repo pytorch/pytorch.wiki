@@ -54,7 +54,7 @@ Your benchmark results need to be a list of metrics in the following format.  Al
 1. If you are using PyTorch AWS self-hosted runners, they already have the permission to upload the benchmark results. No need to do anything else.
 1. If you are using something else (non-AWS), for example ROCm runners. Please reach out to PyTorch Dev Infra team (poc @huydhn) to create a GitHub environment with permission to write to S3.  The environment is called `upload-benchmark-results`.  For example, https://github.com/pytorch/executorch/blob/main/.github/workflows/android-perf.yml#L253-L259
 
-### A sample job
+### A sample job on AWS self-hosted runners
 
 ```
 name: A sample benchmark job that runs on all main commits
@@ -65,10 +65,6 @@ on:
 jobs:
   benchmark:
     runs-on: linux.2xlarge
-    environment: upload-benchmark-results  // The environment has write access S3 to upload the results
-    permissions:
-      id-token: write
-      contents: read
     steps:
       - uses: actions/checkout@v3
 
@@ -83,20 +79,17 @@ jobs:
           # It's also ok to write the results into multiple JSON files, for example
           python run_my_benchmark_script.py --output-dir ${{ runner.temp }}/benchmark-results
 
-      // This step is optional, this is to keep the results as artifacts on S3 in case we want to backfill it later
-      - name: Upload the benchmark results to S3
-        uses: seemethere/upload-artifact-s3@v5
-        with:
-          s3-bucket: gha-artifacts
-          s3-prefix: |
-            ${{ env.REPOSITORY }}/${{ github.run_id }}/artifacts
-          if-no-files-found: error
-          path: ${{ runner.temp }}/benchmark-results
-
      - name: Upload the benchmark results to OSS benchmark database for the dashboard
        uses: pytorch/test-infra/.github/actions/upload-benchmark-results@main
        with:
          benchmark-results-dir: ${{ runner.temp }}/benchmark-results
          dry-run: false
          schema-version: v3
+         github-token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+### A sample job on non-AWS runners
+
+```
+TODO
 ```
