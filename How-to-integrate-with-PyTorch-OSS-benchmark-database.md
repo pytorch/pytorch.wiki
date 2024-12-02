@@ -51,7 +51,8 @@ Your benchmark results need to be a list of metrics in the following format.  Al
 
 ### Prerequisites
 
-1. Reach out to PyTorch Dev Infra team (poc @huydhn) to create a GitHub environment with permission to write to S3.  The environment is called `upload-benchmark-results` by default
+1. If you are using PyTorch AWS self-hosted runners, they already have the permission to upload the benchmark results. No need to do anything else.
+1. If you are using something else (non-AWS), for example ROCm runners. Please reach out to PyTorch Dev Infra team (poc @huydhn) to create a GitHub environment with permission to write to S3.  The environment is called `upload-benchmark-results`.  For example, https://github.com/pytorch/executorch/blob/main/.github/workflows/android-perf.yml#L253-L259
 
 ### A sample job
 
@@ -70,14 +71,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v3
-
-      - name: Authenticate with AWS
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::308535385114:role/gha_workflow_upload-benchmark-results
-          # The max duration enforced by the server side
-          role-duration-seconds: 18000
-          aws-region: us-east-1
 
       - name: Run your own benchmark logic
         shell: bash
