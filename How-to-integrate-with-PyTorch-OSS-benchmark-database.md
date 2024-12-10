@@ -1,3 +1,27 @@
+## Prerequisite
+
+The OSS benchmark database is located on ClickHouse Cloud at https://console.clickhouse.cloud under `benchmark` database and `oss_ci_benchmark_v3` table. It's a good idea to try login to ClickHouse Cloud and do some simple queries to understand the data there
+
+1. Login to https://console.clickhouse.cloud. For metamates, you can login using your meta email using SSO and request access. Read-only access will be granted by default.
+2. Select `benchmark` database
+3. Run some sample queries, for example,
+
+```
+select
+    head_branch,
+    head_sha,
+    benchmark,
+    model.name as model,
+    metric.name as name,
+    arrayAvg(metric.benchmark_values) as value
+from
+    oss_ci_benchmark_v3
+where
+    tupleElement(benchmark, 'name') = 'TorchAO benchmark'
+    and oss_ci_benchmark_v3.timestamp < 1733870813
+    and oss_ci_benchmark_v3.timestamp > 1733784413
+```
+
 ## Output format
 
 Your benchmark results need to be a list of metrics in the following format.  All fields are optional unless specified otherwise.
