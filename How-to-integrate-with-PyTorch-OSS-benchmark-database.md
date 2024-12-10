@@ -4,7 +4,7 @@ The OSS benchmark database is located on ClickHouse Cloud at https://console.cli
 
 1. Login to https://console.clickhouse.cloud. For metamates, you can login using your meta email using SSO and request access. Read-only access will be granted by default.
 2. Select `benchmark` database
-3. Run some sample queries, for example,
+3. Run a sample query:
 
 ```
 select
