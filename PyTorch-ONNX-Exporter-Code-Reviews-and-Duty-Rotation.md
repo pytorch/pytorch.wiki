@@ -1,5 +1,8 @@
 Author: garymiguel. Created: 2021-07-16
 
+> [!WARNING]
+> Some information on this page is outdated
+
 - [Pull request review protocol](#pull-request-review-protocol)
   - [Authors](#authors)
   - [Reviewers](#reviewers)
@@ -62,8 +65,6 @@ Before merging, pull requests should be approved by members of the PyTorch ONNX 
 ## Duty rotation
 
 ### Rotation duties
-
-For the duration of their duty shift, the on-duty person should devote their full working day to the following tasks, in the following priority:
 
 - Attend required meetings.
 - Review previously assigned pull requests.
