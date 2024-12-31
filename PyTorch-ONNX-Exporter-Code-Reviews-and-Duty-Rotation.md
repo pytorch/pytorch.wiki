@@ -1,7 +1,7 @@
 Author: garymiguel. Created: 2021-07-16
 
 > [!WARNING]
-> Some information on this page is outdated
+> Some information on this page is outdated.
 
 - [Pull request review protocol](#pull-request-review-protocol)
   - [Authors](#authors)
