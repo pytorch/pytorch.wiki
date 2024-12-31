@@ -50,23 +50,16 @@ If the author does not work at Microsoft and has not responded to comments in ov
 
 ### Approvers
 
-Before merging, pull requests should be approved by **at least two** members of the PyTorch ONNX Exporter engineering team at Microsoft, one of whom must be a [designated maintainer<sup>1</sup>](https://pytorch.org/docs/stable/community/persons_of_interest.html#onnx-exporter). Current Microsoft engineering team members include:
+Before merging, pull requests should be approved by members of the PyTorch ONNX Exporter engineering team at Microsoft. Current Microsoft engineering team members include:
 
-- **Bowen Bao<sup>1</sup> ([@BowenBao](https://github.com/BowenBao))**
-- **Aaron Bockover<sup>1</sup> ([@abock](https://github.com/abock))**
-- Thiago Crepaldi ([@thiagocrepaldi](https://github.com/thiagocrepaldi))
+- Ganesan Ramalingam ([@gramalingam](https://github.com/gramalingam))
+- Xavier Dupré ([@xadupre](https://github.com/xadupre))
+- Justin Chu ([@justinchuby](https://github.com/justinchuby))
 - Ti-Tai Wang ([@AllenTiTaiWang](https://github.com/AllenTiTaiWang))
 - Shubham Bhokare ([@shubhambhokare1](https://github.com/shubhambhokare1))
-- Justin Chu ([@justinchuby](https://github.com/justinchuby))
 - Wei-Sheng Chin ([@wschin](https://github.com/wschin))
 
 ## Duty rotation
-
-### Mechanics
-
-1-day shifts, rotating Monday – Friday at 00:00 UTC (Monday-Friday 08:00 Beijing, Sunday-Thursday 16:00 or 17:00 Pacific time).
-
-The rotation will include all SDEs working full time on the PyTorch exporter. New team members will be added to the rotation when they're ready.
 
 ### Rotation duties
 
@@ -77,8 +70,6 @@ For the duration of their duty shift, the on-duty person should devote their ful
 - Review new pull requests.
 - GitHub issue triage.
 - Review `onnx-needs-info` items.
-
-The on-duty person should not expect to have time to do anything else (e.g., write code). And they are not expected to finish triaging all issues or `onnx-needs-info` items, especially at first since we have a long backlog of untriaged items. They should finish as much as they can in their normal workday.
 
 ### Review new pull requests
 
