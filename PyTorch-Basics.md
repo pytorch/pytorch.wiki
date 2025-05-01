@@ -30,12 +30,12 @@ If you don't need CUDA, build using `USE_CUDA=0`: the build is significantly fas
 USE_KINETO=0 BUILD_CAFFE2=0 USE_DISTRIBUTED=0 USE_NCCL=0 BUILD_TEST=0 USE_XNNPACK=0 USE_FBGEMM=0 USE_QNNPACK=0 USE_MKLDNN=0 USE_MIOPEN=0 USE_NNPACK=0 BUILD_CAFFE2_OPS=0 USE_TENSORPIPE=0 python setup.py develop
 ```
 
-(See [this](https://github.com/pytorch/pytorch/blob/master/CONTRIBUTING.md#build-only-what-you-need) for more details)
+(See [this](https://github.com/pytorch/pytorch/blob/main/CONTRIBUTING.md#build-only-what-you-need) for more details)
 
 
 ### Use viable/strict
 
-The head of the pytorch/pytorch master branch may have test failures ([see here for the current state](https://hud.pytorch.org/)). When developing PyTorch, instead of branching off of `master`, you can branch off of `viable/strict`. `viable/strict` is a branch that lags behind master and guarantees that all PyTorch tests are passing on the branch. Basing your work off of `viable/strict` gives you confidence that any test failures are actually your code's fault.
+The head of the pytorch/pytorch main branch may have test failures ([see here for the current state](https://hud.pytorch.org/)). When developing PyTorch, instead of branching off of `main`, you can branch off of `viable/strict`. `viable/strict` is a branch that lags behind main and guarantees that all PyTorch tests are passing on the branch. Basing your work off of `viable/strict` gives you confidence that any test failures are actually your code's fault.
 
 Some quick git tips on maintaining feature branches:
 ```
