@@ -1,6 +1,6 @@
 ## Running into build failures? PR stuck? Weird tests failing? CI mysteriously red?
 
-_Please note that we don't review PyTorch PRs in general unless they are CI/CD or infra changes.  These PRs should be reviewed by their corresponding owners instead.  You could also join PyTorch https://dev-discuss.pytorch.org for technical discussion or our Slack channel https://pytorch.org/resources for informal chat_
+_Please note that we don't review PyTorch PRs in general unless they are booked in advance (> 1 day) so that we can find the correct reviewers.  You could also join PyTorch https://dev-discuss.pytorch.org for technical discussion or our Slack channel https://pytorch.org/resources for a quicker informal chat_
 
 **Come to the Pytorch Dev Infra Office Hours for help!**
  
