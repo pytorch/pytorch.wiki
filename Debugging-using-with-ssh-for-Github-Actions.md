@@ -8,7 +8,7 @@
 ## Conditions and Limitations
 
 * **The job must still be running when you ssh into the machine.**  If the job is finished running, you cannot ssh in.
-* **You need to add `no-runner-experiments` on the PR to fallback to Meta AWS runners to be able to use ssh**. With the migration to Linux Foundation firmly in place, Linux Foundation runners don't allow ssh access anymore for security reason.
+* **The job must be on a Meta AWS account runner.** To check this, look for the `Set up runner` step in the job. If the `Runner type` is prefixed with or contains `lf.`, this is not an Meta AWS account runner. Add the `no-runner-experiments` label to the PR and rerun the entire workflow to ensure you run on an Meta AWS account runner. With the migration to Linux Foundation firmly in place, Linux Foundation runners don't allow ssh access anymore for security reasons.
 * Only works on your own PRs.  If you want to ssh into a job running on the main or someone else's job, see the below section about aws ssm.
 * You will be removed from the machine after 2 hours.
 * Only works for users who are connected to the Meta VPN
@@ -83,6 +83,7 @@ This can be used to debug currently running jobs on PRs or trunk.
 
 ### Pre-requisites
 * Network connection on META VPN
+* Runner is from the AWS Meta account
 * Cloud SSO Access (`bunnylol cloud fbossci`)
 * [Session manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) for AWS CLI (`aws ssm start-session` will fail silently without it)
 
