@@ -4,6 +4,15 @@ Python is not a strictly typed language but in 2015, Python 3.5 introduced the i
 
 PyTorch was originally written in 2016 and didn't start to introduce typing until around 2020, so some areas of the code base have more and more accurate typing than others. This page is intended as a guide for developers who are either writing new code within PyTorch, or want to add or refine annotations in existing code.
 
+https://typing.python.org/en/latest/reference/best_practices.html
+
+https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html
+
+
+## Use general types for function parameters and specific types for returns.
+
+## Avoid `Any` and `object` unless forced to.
+
 ## What we can do in code
 
 * Fixing the types
