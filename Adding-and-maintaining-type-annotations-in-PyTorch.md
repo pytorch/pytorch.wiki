@@ -4,11 +4,12 @@ This page is intended as a guide for developers who are either writing new code 
 
 Python is not a strictly typed language, but in 2015, Python 3.5 introduced the idea of **type annotations**, often called **type hints**, advisory descriptions of the types of Python variables or function parameters, and within a decade, type annotations became almost essential for disciplined development. 
 
-The PyTorch project originated in 2016 and didn't start to introduce typing until around 2020, so some areas of the code base have more and more accurate typing than others. 
-
 The reference implementation for type checking is [`mypy`](https://www.mypy-lang.org/), maintained by the Python foundation. An effective way to experiment with Python type checking works is to write small toy programs and run `mypy` over them.
 
+The PyTorch project originated in 2016 and didn't start to introduce typing until around 2020, and its type annotations are still not complete. This is not helped by the fact that due to the necessarily baroque structure of such a large computation program, many types are very difficult to spell ("difficult to spell" being jargon for "hard to come up with a type hint that is actually useful for development").
 
+
+https://typing.python.org/en/latest/index.html
 
 https://typing.python.org/en/latest/reference/best_practices.html
 
