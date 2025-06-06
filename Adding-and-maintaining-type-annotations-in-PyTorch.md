@@ -15,7 +15,8 @@ https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html
 
 ## What we can do in code
 
-* Fixing the types
+* Add a declaration
+* Fix the incoming types
 * Assertions
 * `typing.TypeIs`/`typing.TypeGuard`
 * `typing.Protocol`
