@@ -4,13 +4,13 @@ This page is intended as a guide for developers who are either writing new code 
 
 Python is not a strictly typed language, but in 2015, Python 3.5 introduced the idea of **type annotations**, often called **type hints**, advisory descriptions of the types of Python variables or function parameters, and within a decade, type annotations became almost essential for disciplined development. 
 
-The reference implementation for type checking is [`mypy`](https://www.mypy-lang.org/), maintained by the Python foundation. An effective way to experiment with Python type checking works is to write small toy programs and run `mypy` over them.
-
-The PyTorch project originated in 2016 and didn't start to introduce typing until around 2020, and its type annotations are still not complete. This is not helped by the fact that due to the necessarily baroque structure of such a large computation program, many types are very difficult to spell ("difficult to spell" being jargon for "hard to come up with a type hint that is actually useful for development").
+The reference implementation for type checking is `mypy`, maintained by the Python foundation. An effective way to experiment with Python type checking works is to write small toy programs and run `mypy` over them.
 
 A complete reference for the type system is [at typing.python.org](https://typing.python.org/en/latest/index.html). If you only read one page on that site it should be ["Best Practices"](https://typing.python.org/en/latest/reference/best_practices.html).
 
-* And [here's the `mypy` reference documentation](https://mypy.readthedocs.io), and here's their ["Cheat Sheet"](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)
+And [here's the `mypy` reference documentation](https://mypy.readthedocs.io), and here's their ["Cheat Sheet"](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)
+
+The PyTorch project originated in 2016 and didn't start to introduce typing until around 2020, and its type annotations are still not complete. This is not helped by the fact that due to the necessarily baroque structure of such a large computation program, many types are very difficult to spell ("difficult to spell" being jargon for "hard to come up with a type hint that is actually useful for development").
 
 
 ## Use general types for function parameters and specific types for returns.
