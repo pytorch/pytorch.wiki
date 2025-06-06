@@ -8,12 +8,9 @@ The reference implementation for type checking is [`mypy`](https://www.mypy-lang
 
 The PyTorch project originated in 2016 and didn't start to introduce typing until around 2020, and its type annotations are still not complete. This is not helped by the fact that due to the necessarily baroque structure of such a large computation program, many types are very difficult to spell ("difficult to spell" being jargon for "hard to come up with a type hint that is actually useful for development").
 
+A complete reference for the type system is [at typing.python.org](https://typing.python.org/en/latest/index.html). If you only read one page on that site it should be ["Best Practices"](https://typing.python.org/en/latest/reference/best_practices.html).
 
-https://typing.python.org/en/latest/index.html
-
-https://typing.python.org/en/latest/reference/best_practices.html
-
-https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html
+* And [here's the `mypy` reference documentation](https://mypy.readthedocs.io), and here's their ["Cheat Sheet"](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)
 
 
 ## Use general types for function parameters and specific types for returns.
