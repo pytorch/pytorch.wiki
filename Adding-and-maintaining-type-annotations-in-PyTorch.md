@@ -1,5 +1,3 @@
-This page is intended as a guide for developers who are either writing new code within PyTorch and need to add , or want to add or refine annotations in existing code.
-
 ## Type annotations
 
 Python is not a strictly typed language, but in 2015, Python 3.5 introduced the idea of **type annotations**, often called **type hints**, advisory descriptions of the types of Python variables or function parameters, and within a decade, type annotations became almost essential for disciplined development. 
