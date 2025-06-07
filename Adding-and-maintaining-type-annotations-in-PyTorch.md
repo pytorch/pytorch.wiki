@@ -2,9 +2,7 @@
 
 Python is not a strictly typed language, but in 2015, Python 3.5 introduced the idea of **type annotations**, often called **type hints**, advisory descriptions of the types of Python variables or function parameters, and within a decade, type annotations became almost essential for disciplined development. 
 
-A complete, current reference for the type system is at [typing.python.org](https://typing.python.org/en/latest/index.html). Their ["Best Practices"](https://typing.python.org/en/latest/reference/best_practices.html) is a quick read but incomplete.
-
-(The two documents that started it all, [PEP 483 - The Theory of Type Hints](https://peps.python.org/pep-0483/) and [PEP 0483 - Type Hints](https://peps.python.org/pep-0483/) are badly out-of-date.)
+A complete, current reference for the type system is at [typing.python.org](https://typing.python.org/en/latest/index.html). Their one-page ["Best Practices"](https://typing.python.org/en/latest/reference/best_practices.html) is a quick read but incomplete. (The two documents that started it all, [PEP 483 - The Theory of Type Hints](https://peps.python.org/pep-0483/) and [PEP 0483 - Type Hints](https://peps.python.org/pep-0483/) are badly out-of-date.)
 
 ## `mypy`
 
