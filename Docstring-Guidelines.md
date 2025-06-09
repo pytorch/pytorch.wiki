@@ -259,6 +259,16 @@ See [MyST Markdown documentation](https://myst-parser.readthedocs.io/en/v0.15.1/
 
 Below is a quick reference of how to use MyST Markdown.
 
+### Autodoc directives
+
+| reSTructuredText| Purpose | MyST Markdown |
+|-----------|---------|---------|
+| `:class:` | Reference a class | {class}\`MyClass\` |
+| `:func:` | Reference a function | {func}\`my_module.my_function\` |
+| `:meth:` | Reference a method | {meth}\`MyClass.my_method\` |
+| `:mod:` | Reference a module | {mod}\`my_module\` |
+
+
 ### Python References
 
 | reSTructuredText| Purpose | MyST Markdown |
@@ -271,6 +281,7 @@ Below is a quick reference of how to use MyST Markdown.
 | `:py:data:` | Reference a data attribute or value | {py:data}\`MY_CONSTANT\` |
 | `:py:exc:` | Reference an exception | {py:exc}\`MyException\` |
 | `:py:obj:` | Reference any Python object | {py:obj}\`my_module.MyClass.my_function\` |
+
 
 ### Auto-Documentation Directives
 
