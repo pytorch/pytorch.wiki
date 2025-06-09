@@ -267,6 +267,7 @@ Below is a quick reference of how to use MyST Markdown.
 | `:func:` | Reference a function | {func}\`my_module.my_function\` |
 | `:meth:` | Reference a method | {meth}\`MyClass.my_method\` |
 | `:mod:` | Reference a module | {mod}\`my_module\` |
+| `:attr:` | Reference an attribute | {attr}\`MyClass.my_attribute\` |
 
 
 ### Python References
