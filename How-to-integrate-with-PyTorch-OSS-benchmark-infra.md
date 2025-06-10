@@ -1,3 +1,9 @@
+## Architecture overview
+
+<p align="center" width="100%">
+    <img width="60%" src="https://github.com/user-attachments/assets/aa7b56f9-a610-4f99-b793-1989b819d023">
+</p>
+
 ## Prerequisite
 
 The OSS benchmark database is located on ClickHouse Cloud at https://console.clickhouse.cloud under `benchmark` database and `oss_ci_benchmark_v3` table. It's a good idea to try login to ClickHouse Cloud and do some simple queries to understand the data there
