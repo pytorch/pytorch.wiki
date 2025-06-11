@@ -196,7 +196,7 @@ jobs:
          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-## Database
+## Benchmark database
 The benchmark database on ClickHouse Cloud is currently accessible to all Metamates. We also provide a [ClickHouse MCP server](https://github.com/izaitsevfb/clickhouse-mcp) that you can install to access the database via an AI agent like Claude Code. 
 
 A quick way to check your access to the database is to do the following steps:
