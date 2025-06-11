@@ -79,11 +79,11 @@ Note that the JSON list is optional. Writing JSON record one per line ([JSONEach
 The quickest way to upload the benchmark results is to use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/vllm-benchmarks/upload_benchmark_results.py) script.  The script requires an `UPLOADER_[USERNAME|PASSWORD]` credential at the moment, so please reach out to PyTorch Dev Infra if you need to use it.  For example,
 
 ```
-UPLOADER_USERNAME=<REDACT>
-UPLOADER_PASSWORD=<REDACT>
+export UPLOADER_USERNAME=<REDACT>
+export UPLOADER_PASSWORD=<REDACT>
 
 # For CUDA benchmark, other devices have different names.  Any string works as long as it's consistent
-GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
+export GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
 
 # --repo is where the repo is checkout and built
 # --benchmark-name is an unique string that is used to identify the benchmark
@@ -96,7 +96,29 @@ python upload_benchmark_results.py \
   --dry-run
 ```
 
-If you are using nightly or release binaries TODO
+You can also set the repo metadata manually, for example, when using nightly or release binaries, for example
+
+```
+# Use PyTorch 2.7 release
+python upload_benchmark_results.py \
+  --repo-name "pytorch/pytorch" \
+  --head-branch "release/2.7" \
+  --head-sha "e2d141dbde55c2a4370fac5165b0561b6af4798b" \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device "${GPU_DEVICE}" \
+  --dry-run
+
+# Use PyTorch nightly
+python upload_benchmark_results.py \
+  --repo-name "pytorch/pytorch" \
+  --head-branch "nightly" \
+  --head-sha "be2ad70cfa1360da5c23a04ff6ca3480fa02f278" \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device "${GPU_DEVICE}" \
+  --dry-run
+```
 
 Behind the scene, we have an API deployed at `https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws` to accept the benchmark result JSON and an S3 path on where to store it.
 
@@ -114,6 +136,7 @@ payload = {
 headers = {"content-type": "application/json"}
 
 requests.post(
+    # One current limitation of the API is that AWS limits the maximum size of the JSON to be less than **6MB**
     "https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws",
     json=payload,
     headers=headers
