@@ -15,7 +15,7 @@ At a high-level, PyTorch OSS benchmark infra consists of 5 different components:
     4. [Android](https://github.com/pytorch/executorch/blob/main/.github/workflows/android-perf.yml) and [iOS](https://github.com/pytorch/executorch/blob/main/.github/workflows/apple-perf.yml) benchmarks on AWS Device Farms
 2. The integration layer where benchmark results are processed.  In order to support different use cases across PyTorch-org, we don't dictate what benchmarks could be run or how.  Instead, we provide the integration touch point on GitHub for CI and an API to upload the benchmark results when running in a local environment.  This gives onboarding teams the flexibility to run their benchmarks in their own ways as long as the results are saved in a standardize format.  This format is documented [here](https://github.com/pytorch/pytorch/wiki/How-to-integrate-with-PyTorch-OSS-benchmark-infra#output-format)
 3. The centralize benchmark database is located on ClickHouse Cloud at https://console.clickhouse.cloud under `benchmark` database and `oss_ci_benchmark_v3` table. 
-4. The family of [HUD benchmark dashboards](https://hud.pytorch.org) whose code is located in PyTorch [test-infra](https://github.com/pytorch/test-infra/tree/main/torchci/pages/benchmark)
+4. The family of [HUD benchmark dashboards](https://hud.pytorch.org) whose code is in PyTorch [test-infra](https://github.com/pytorch/test-infra/tree/main/torchci/pages/benchmark)
 5. An UPCOMING collection of benchmark-related toolings including:
     1. A querying API to access the benchmark data programmatically
     2. A regression notification mechanism (via Grafana)
@@ -76,7 +76,29 @@ Note that the JSON list is optional. Writing JSON record one per line ([JSONEach
 
 ### Upload API
 
-The API is currently deployed at `https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws` and it accepts the benchmark result JSON and an S3 path on where to store it.  The API is gated behind a credential at the moment, so please reach out to PyTorch Dev Infra if you need to use it.
+The quickest way to upload the benchmark results is to use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/vllm-benchmarks/upload_benchmark_results.py) script.  The script requires an `UPLOADER_[USERNAME|PASSWORD]` credential at the moment, so please reach out to PyTorch Dev Infra if you need to use it.  For example,
+
+```
+UPLOADER_USERNAME=<REDACT>
+UPLOADER_PASSWORD=<REDACT>
+
+# For CUDA benchmark, other devices have different names.  Any string works as long as it's consistent
+GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
+
+# --repo is where the repo is checkout and built
+# --benchmark-name is an unique string that is used to identify the benchmark
+# --benchmark-results is where the JSON benchmark result files are kept
+python upload_benchmark_results.py \
+  --repo pytorch \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device "${GPU_DEVICE}" \
+  --dry-run
+```
+
+If you are using nightly or release binaries TODO
+
+Behind the scene, we have an API deployed at `https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws` to accept the benchmark result JSON and an S3 path on where to store it.
 
 ```
 # The path here is a example, any path under v3 directory is ok.  If the path already exists, the API will refuse to overwrite it
@@ -96,21 +118,6 @@ requests.post(
     json=payload,
     headers=headers
 )
-```
-
-You can also use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/vllm-benchmarks/upload_benchmark_results.py) that implements the above logic in your bash script.  For example,
-
-```
-UPLOADER_USERNAME=<REDACT>
-UPLOADER_PASSWORD=<REDACT>
-GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
-
-python upload_benchmark_results.py \
-  --repo pytorch \
-  --benchmark-name "My PyTorch benchmark" \
-  --benchmark-results benchmark-results-dir \
-  --device "${GPU_DEVICE}" \
-  --dry-run
 ```
 
 ### GitHub CI
