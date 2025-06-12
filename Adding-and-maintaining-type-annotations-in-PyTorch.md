@@ -13,6 +13,8 @@ The reference implementation for type checking is `mypy`, maintained by the Pyth
 Here's the [`mypy` reference documentation](https://mypy.readthedocs.io), and here's their ["Cheat Sheet"](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)
 
 
+Original document is [here](https://github.com/pytorch/pytorch/wiki/Guide-for-adding-type-annotations-to-PyTorch), TODO what should I just copy from that?
+
 ## Use general types for function parameters and specific types for returns.
 
 ## Avoid `Any` and `object` unless forced to.
