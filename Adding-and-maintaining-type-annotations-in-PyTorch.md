@@ -41,3 +41,6 @@ TODO: `typing.is_type` - get the correct name, talk about it.
 ## Decorators
 
 ## Scalar tensors
+
+## `TypeGuard` vs `TypeIs`
+
