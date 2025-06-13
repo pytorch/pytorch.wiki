@@ -235,7 +235,7 @@ jobs:
 ## Query benchmark results
 
 ### [Experimental] Query API
-An experimental query API has been setup at `https://queries.clickhouse.cloud/run/84649f4e-52c4-4cf9-bd6e-0a105ea145c8` to query benchmark results from the database
+An experimental query API has been setup at `https://queries.clickhouse.cloud/run/84649f4e-52c4-4cf9-bd6e-0a105ea145c8` to query benchmark results from the database.  Please reach out to PyTorch Dev Infra (@huydhn) if you need the credential to access it:
 
 ```
 import os
