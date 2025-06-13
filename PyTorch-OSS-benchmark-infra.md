@@ -262,9 +262,9 @@ params = {
         # OPTIONAL: Only fetch these metrics.  Leaving this as an empty array [] will fetch all of them
         "metrics": ["speedup"],
 
-        # OPTIONAL: Filter the benchmark results by device, i.e. cuda, and arch, i.e. H100
-        "device": "cuda",
-        "arch": "H100",
+        # OPTIONAL: Filter the benchmark results by device, i.e. cuda, and arch, i.e. H100, leave them empty to get all devices
+        "device": "",
+        "arch": "",
 
         # OPTIONAL: Use this when you only care about the benchmark results from a specific branch and commit
         "branch": "",
