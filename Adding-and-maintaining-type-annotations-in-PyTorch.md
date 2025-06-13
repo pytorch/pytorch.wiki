@@ -28,8 +28,7 @@ Original document is [here](https://github.com/pytorch/pytorch/wiki/Guide-for-ad
 * `typing.Protocol`
 * `type: ignore` annotations
 * `typing.cast`
-
-TODO: `typing.is_type` - get the correct name, talk about it.
+* `typing_extensions.assert_type`
 
 
 ## Covariance, contravariance, invariance
