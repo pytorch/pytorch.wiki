@@ -76,7 +76,7 @@ Note that the JSON list is optional. Writing JSON record one per line ([JSONEach
 
 ### Upload API
 
-The quickest way to upload the benchmark results is to use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/vllm-benchmarks/upload_benchmark_results.py) script.  The script requires an `UPLOADER_[USERNAME|PASSWORD]` credential at the moment, so please reach out to PyTorch Dev Infra if you need to use it.  For example,
+The quickest way to upload the benchmark results is to use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/.github/scripts/upload_benchmark_results.py) script.  The script requires an `UPLOADER_[USERNAME|PASSWORD]` credential at the moment, so please reach out to PyTorch Dev Infra if you need to use it.  For example,
 
 ```
 export UPLOADER_USERNAME=<REDACT>
@@ -84,6 +84,12 @@ export UPLOADER_PASSWORD=<REDACT>
 
 # For CUDA benchmark, other devices have different names.  Any string works as long as it's consistent
 export GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
+
+git clone https://github.com/pytorch/pytorch-integration-testing
+cd pytorch-integration-testing/.github/scripts
+
+# The script dependencies
+pip install -r requirements.txt
 
 # --repo is where the repo is checkout and built
 # --benchmark-name is an unique string that is used to identify the benchmark
