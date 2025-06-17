@@ -300,6 +300,8 @@ The list of available benchmarks at the moment are:
 "vllm-project/vllm": "vLLM benchmark"
 ```
 
+Here is the Bento notebook N7397718 to illustrate some use cases from TorchInductor benchmark.
+
 ### TorchAgent
 
 To explore the benchmark database, we recommend trying out https://hud.pytorch.org/torchagent.  You need to have write access to PyTorch to use the agent.  At a high level, it includes our [clickhouse-mcp](https://github.com/izaitsevfb/clickhouse-mcp) that it can use to explore the database.
