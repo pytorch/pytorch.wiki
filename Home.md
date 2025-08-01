@@ -15,6 +15,7 @@ Welcome to the PyTorch developer's wiki!
 * [Public API definition and documentation](Public-API-definition-and-documentation)
 * [Frontend Backward and Forward Compatibility Policy](PyTorch's-Python-Frontend-Backward-and-Forward-Compatibility-Policy)
 * [Docstring Guidelines](https://github.com/pytorch/pytorch/wiki/Docstring-Guidelines)
+* [Troubleshooting Documentation Build](https://github.com/pytorch/pytorch/wiki/Troubleshooting-Documentation-Build)
 
 ## Onboarding
 New to PyTorch? Don't know where to start?
