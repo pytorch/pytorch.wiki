@@ -1,6 +1,6 @@
 # CUDA support and development in pytorch
 
-Pytorch provides CUDA implementations for all its native functions. 
+PyTorch provides CUDA implementations for all its native functions in order to have ops be speedier on NVIDIA GPU hardware. A good resource to set the stage of how to think about GPUs can be found in https://jax-ml.github.io/scaling-book/gpus/ which covers collectives, 4d parallelisms, and other hardware facts in an introductory way. I (Jane) would recommend taking the time to go through this chapter and its exercises first.
 
 ## How to implement cuda support for a new operation?
 
