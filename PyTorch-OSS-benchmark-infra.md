@@ -1,7 +1,7 @@
 ## Architecture overview
 
 <p align="center" width="100%">
-    <img width="60%" src="https://github.com/user-attachments/assets/f6bc50d0-3c78-47b7-bfd1-80c4d9f3bc18">
+    <img width="60%" src="https://github.com/user-attachments/assets/960a06f3-eccc-41ab-97e6-782b37b3b104">
 </p>
 
 At a high level, the PyTorch OSS benchmark infrastructure consists of 5 key components:
