@@ -6,20 +6,24 @@
 
 At a high level, the PyTorch OSS benchmark infrastructure consists of 5 key components:
 
-1. Benchmark Servers - These servers come from various sources based on availability. Notable examples include:
-    1. CUDA benchmarks like `torch.compile` on [linux.aws.h100](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-h100.yml)
+1. **Benchmark hardwares**.  Coming from various sources based on availability, they serve different use cases, such as:
+    1. CUDA benchmarks like `torch.compile` on [linux.aws.h100](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-h100.yml) or [vLLM bench](https://github.com/pytorch/pytorch-integration-testing/blob/main/.github/workflows/vllm-benchmark.yml)
     2. ROCm benchmarks on [linux.rocm.gpu.mi300.2](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-rocm.yml)
     3. x86 CPU benchmarks on [linux.24xl.spr-metal](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-x86.yml)
     4. aarch64 CPU benchmark on [linux.arm64.m7g.metal](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-aarch64.yml)
     5. MPS benchmarks on [macos-m2-15](https://github.com/pytorch/pytorch/blob/main/.github/workflows/inductor-perf-test-nightly-macos.yml)
     6. [Android](https://github.com/pytorch/executorch/blob/main/.github/workflows/android-perf.yml) and [iOS](https://github.com/pytorch/executorch/blob/main/.github/workflows/apple-perf.yml) benchmarks on AWS Device Farms
-2. Integration Layer - Where benchmark results are processed. To support different use cases across PyTorch-org, we don't dictate what benchmarks to run or how. Instead, we provide an integration point on GitHub for CI and an API to upload benchmark results when running in a local environment. This gives teams flexibility to run benchmarks their own way as long as results are saved in a standardized format. This format is documented [here](https://github.com/pytorch/pytorch/wiki/How-to-integrate-with-PyTorch-OSS-benchmark-infra#output-format)
-3. Centralized Benchmark Database - Located on ClickHouse Cloud at https://console.clickhouse.cloud under the `benchmark` database and `oss_ci_benchmark_v3` table.
-4. HUD Benchmark Dashboards - The [benchmark dashboard family](https://hud.pytorch.org) with code in PyTorch [test-infra](https://github.com/pytorch/test-infra/tree/main/torchci/pages/benchmark)
-5. UPCOMING Benchmark Tooling Collection:
-    1. A querying API for programmatic benchmark data access
-    2. A regression notification mechanism (via Grafana)
-    3. A bisecting tool to identify root causes of regressions
+2. **Integration**. This is where the benchmark results are ingested. To support different use cases across PyTorch-org, we don't dictate what benchmarks to run or how. Instead, we provide an integration point on GitHub for CI and an API to upload benchmark results when running in a local environment. This gives teams flexibility to run benchmarks their own way as long as results are saved in a standardized format. This format is documented [here](https://github.com/pytorch/pytorch/wiki/How-to-integrate-with-PyTorch-OSS-benchmark-infra#output-format)
+3. **Databases**. This is currently ocated on ClickHouse Cloud at https://console.clickhouse.cloud under the `benchmark.oss_ci_benchmark_v3` table.  The table has an S3 backend where all the raw JSON files are kept.
+4. **Exploration**. There are currently 3 way to explore the benchmark results:
+    1. [HUD benchmark dashboards](https://hud.pytorch.org/benchmark/benchmark_list)
+    2. [Flambeau PyTorch CI agent](https://hud.pytorch.org/flambeau)
+    3. [Python query API](https://github.com/pytorch/pytorch/wiki/PyTorch-OSS-benchmark-infra/_edit#experimental-query-api)
+5. **Utilities**, such as:
+    1. Bisection
+    2. Regression notification with Grafana
+    3. Generate PyTorch profile
+    4. Gather models insights, e.g. Hugging Face stats
 
 ## Benchmark results format
 
@@ -62,10 +66,6 @@ Your benchmark results should be formatted as a list of metrics as shown below. 
       )
     },
   },
-
-  {
-    ... Same structure as the first record
-  },
   ...
 ]
 ```
@@ -74,88 +74,11 @@ Note that using a JSON list is optional. Writing one JSON record per line ([JSON
 
 ## Upload the benchmark results
 
-### Upload API
-
-The fastest way to upload benchmark results is using the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/.github/scripts/upload_benchmark_results.py) script. This script requires `UPLOADER_[USERNAME|PASSWORD]` credentials, so please contact PyTorch Dev Infra if you need access. Once written to the database, benchmark results should be considered immutable as updating or deleting them is complex and costly.
-
-Here is an example usage:
-
-```
-export UPLOADER_USERNAME=<REDACT>
-export UPLOADER_PASSWORD=<REDACT>
-
-# For CUDA benchmark, other devices have different names.  Any string works as long as it's consistent
-export GPU_DEVICE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
-
-git clone https://github.com/pytorch/pytorch-integration-testing
-cd pytorch-integration-testing/.github/scripts
-
-# The script dependencies
-pip install -r requirements.txt
-
-# --repo is where the repo is checkout and built
-# --benchmark-name is an unique string that is used to identify the benchmark
-# --benchmark-results is where the JSON benchmark result files are kept
-# --dry-run is to prepare everything except writing the results to S3
-python upload_benchmark_results.py \
-  --repo pytorch \
-  --benchmark-name "My PyTorch benchmark" \
-  --benchmark-results benchmark-results-dir \
-  --device "${GPU_DEVICE}" \
-  --dry-run
-```
-
-You can also set the repo metadata manually, for example, when using nightly or release binaries, for example
-
-```
-# Use PyTorch 2.7 release
-python upload_benchmark_results.py \
-  --repo-name "pytorch/pytorch" \
-  --head-branch "release/2.7" \
-  --head-sha "e2d141dbde55c2a4370fac5165b0561b6af4798b" \
-  --benchmark-name "My PyTorch benchmark" \
-  --benchmark-results benchmark-results-dir \
-  --device "${GPU_DEVICE}" \
-  --dry-run
-
-# Use PyTorch nightly
-python upload_benchmark_results.py \
-  --repo-name "pytorch/pytorch" \
-  --head-branch "nightly" \
-  --head-sha "be2ad70cfa1360da5c23a04ff6ca3480fa02f278" \
-  --benchmark-name "My PyTorch benchmark" \
-  --benchmark-results benchmark-results-dir \
-  --device "${GPU_DEVICE}" \
-  --dry-run
-```
-
-Behind the scenes, we have an API deployed at `https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws` that accepts the benchmark result JSON and an S3 path where it will be stored.
-
-```
-# This path is an example - any path under the v3 directory is acceptable. If the path already exists, the API will not overwrite it
-s3_path = f"v3/{repo_name}/{head_branch}/{head_sha}/{device}/benchmark_results.json"
-
-payload = {
-    "username": UPLOADER_USERNAME,
-    "password": UPLOADER_PASSWORD,
-    "s3_path": s3_path,
-    "content": json.dumps(benchmark_results),
-}
-
-headers = {"content-type": "application/json"}
-
-requests.post(
-    # One current limitation of the API is that AWS limits the maximum size of the JSON to be less than **6MB**
-    "https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws",
-    json=payload,
-    headers=headers
-)
-```
 
 ### GitHub CI
 
 1. If you are using PyTorch AWS self-hosted runners, they already have permission to upload benchmark results. No additional preparation is needed.
-2. If you are using non-AWS runners (such as ROCm runners), please contact the PyTorch Dev Infra team (POC: @huydhn) to create a GitHub environment with S3 write permissions. This environment is called `upload-benchmark-results`. See [android-perf.yml](https://github.com/pytorch/executorch/blob/9666ee8259065a80858603b3bc9b95a71ecfe460/.github/workflows/android-perf.yml#L385) for an example.
+2. If you are using non-AWS runners (such as ROCm runners), please contact the PyTorch Dev Infra team (POC: @huydhn) to create a GitHub environment with S3 write permissions.  [vLLM bench workflow](https://github.com/pytorch/pytorch-integration-testing/blob/4f5ace1976f140d1e87ea5e8f1a48ae40cb1c363/.github/workflows/vllm-benchmark.yml#L73) is an example.
 
 #### A sample job on AWS self-hosted runners
 
@@ -187,7 +110,6 @@ jobs:
        with:
          benchmark-results-dir: ${{ runner.temp }}/benchmark-results
          dry-run: false
-         schema-version: v3
          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
@@ -231,8 +153,89 @@ jobs:
        with:
          benchmark-results-dir: ${{ runner.temp }}/benchmark-results
          dry-run: false
-         schema-version: v3
          github-token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+### Upload API
+
+The alternative way to upload benchmark results outside of GitHub CI is to use the [upload_benchmark_results.py](https://github.com/pytorch/pytorch-integration-testing/blob/main/.github/scripts/upload_benchmark_results.py) script. This script requires `UPLOADER_[USERNAME|PASSWORD]` credentials, so please contact PyTorch Dev Infra if you need access. Once written to the database, benchmark results should be considered immutable.
+
+Here is an example usage:
+
+```
+export UPLOADER_USERNAME=<REDACT>
+export UPLOADER_PASSWORD=<REDACT>
+
+# Any strings work as long as they are consistent
+export DEVICE_NAME=cuda
+export DEVICE_TYPE=$(nvidia-smi -i 0 --query-gpu=name --format=csv,noheader | awk '{print $2}')
+
+git clone https://github.com/pytorch/pytorch-integration-testing
+cd pytorch-integration-testing/.github/scripts
+
+# The script dependencies
+pip install -r requirements.txt
+
+# --repo is where the repo is checkout and built
+# --benchmark-name is an unique string that is used to identify the benchmark
+# --benchmark-results is where the JSON benchmark result files are kept
+# --dry-run is to prepare everything except writing the results to S3
+python upload_benchmark_results.py \
+  --repo pytorch \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device-name "${DEVICE_NAME}" \
+  --device-type "${DEVICE_TYPE}" \
+  --dry-run
+```
+
+You can also set the repo metadata manually, for example, when using nightly or release binaries, for example
+
+```
+# Use PyTorch 2.7 release
+python upload_benchmark_results.py \
+  --repo-name "pytorch/pytorch" \
+  --head-branch "release/2.7" \
+  --head-sha "e2d141dbde55c2a4370fac5165b0561b6af4798b" \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device-name "${DEVICE_NAME}" \
+  --device-type "${DEVICE_TYPE}" \
+  --dry-run
+
+# Use PyTorch nightly
+python upload_benchmark_results.py \
+  --repo-name "pytorch/pytorch" \
+  --head-branch "nightly" \
+  --head-sha "be2ad70cfa1360da5c23a04ff6ca3480fa02f278" \
+  --benchmark-name "My PyTorch benchmark" \
+  --benchmark-results benchmark-results-dir \
+  --device-name "${DEVICE_NAME}" \
+  --device-type "${DEVICE_TYPE}" \
+  --dry-run
+```
+
+Behind the scenes, we have an API deployed at `https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws` that accepts the benchmark result JSON and an S3 path where it will be stored.
+
+```
+# This path is an example - any path under the v3 directory is acceptable. If the path already exists, the API will not overwrite it
+s3_path = f"v3/{repo_name}/{head_branch}/{head_sha}/{device_name}/{device_type}/benchmark_results.json"
+
+payload = {
+    "username": UPLOADER_USERNAME,
+    "password": UPLOADER_PASSWORD,
+    "s3_path": s3_path,
+    "content": json.dumps(benchmark_results),
+}
+
+headers = {"content-type": "application/json"}
+
+requests.post(
+    # One current limitation of the API is that AWS limits the maximum size of the JSON to be less than **6MB**
+    "https://kvvka55vt7t2dzl6qlxys72kra0xtirv.lambda-url.us-east-1.on.aws",
+    json=payload,
+    headers=headers
+)
 ```
 
 ## Query benchmark results
