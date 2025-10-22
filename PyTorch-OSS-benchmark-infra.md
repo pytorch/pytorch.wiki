@@ -351,4 +351,4 @@ where
 The alerts are currently created and maintained manually on https://pytorchci.grafana.net/alerting.  Each alert has 3 components:
 1. The SQL query to get the data from ClickHouse with its query interval
 2. An alert condition with a failure threshold
-3. The list of recipients who will receive the alert. They could be email, Slack msg, or a lambda for any custom logic such as creating GitHub issue like https://github.com/pytorch/alerting-infra/issues/557. Our custom alert stack can be found at https://github.com/pytorch/alerting-infra
+3. The list of recipients who will receive the alert. They could be email, Slack msg, or a lambda for any custom logic such as creating GitHub issue like https://github.com/pytorch/alerting-infra/issues/557. Our custom alert stack can be found at [pytorch/alerting-infra](https://github.com/pytorch/alerting-infra)
