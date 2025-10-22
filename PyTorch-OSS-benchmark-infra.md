@@ -25,6 +25,10 @@ At a high level, the PyTorch OSS benchmark infrastructure consists of 5 key comp
     3. Generate PyTorch profile
     4. Gather models insights, e.g. Hugging Face stats
 
+## Benchmark hardwares
+
+Please refer to [partners_pytorch_ci_runners.md](https://github.com/pytorch/test-infra/blob/main/docs/partners_pytorch_ci_runners.md) on the technical steps to add your runners into PyTorch CI.
+
 ## Benchmark results format
 
 Your benchmark results should be formatted as a list of metrics as shown below. All fields are optional unless specified as required.
@@ -238,9 +242,19 @@ requests.post(
 )
 ```
 
-## Query benchmark results
+## Explore benchmark results
 
-### [Experimental] Query API
+### HUD
+
+https://hud.pytorch.org/benchmark/benchmark_list
+
+### Flambeau PyTorch CI agent
+
+To quickly explore the benchmark database, the recommended way is to use https://hud.pytorch.org/flambeau. You'll need to login to GitHub and have write access to PyTorch to use the agent. The tool incorporates our [clickhouse-mcp](https://github.com/izaitsevfb/clickhouse-mcp) for database exploration.
+
+For example, a prompt to list available benchmarks: [List all the benchmark names from different GitHub repositories from Jun 10th to Jun 16th, 2025. List each name only once](https://hud.pytorch.org/flambeau/s/2223c0cc-4a3c-42e8-9a77-bf2218d38a6e)
+
+### Query API
 An experimental query API is available at `https://queries.clickhouse.cloud/run/84649f4e-52c4-4cf9-bd6e-0a105ea145c8` for querying benchmark results from the database. Please contact PyTorch Dev Infra (@huydhn) if you need credentials to access it:
 
 ```
@@ -305,11 +319,7 @@ The list of available benchmarks at the moment are:
 
 Here is the Bento notebook N7397718 to illustrate some use cases from TorchInductor benchmark.
 
-### Flambeau
 
-To explore the benchmark database, we recommend using https://hud.pytorch.org/flambeau. You'll need write access to PyTorch to use the agent. The tool incorporates our [clickhouse-mcp](https://github.com/izaitsevfb/clickhouse-mcp) for database exploration.
-
-For example, you can use this prompt to list available benchmarks: `List all the benchmark names from different GitHub repositories from Jun 10th to Jun 16th. List each name only once`
 
 ### Benchmark database
 The benchmark database on ClickHouse Cloud is accessible to all Metamates. We also provide a [ClickHouse MCP server](https://github.com/izaitsevfb/clickhouse-mcp) that you can install to access the database through AI agents like Claude Code. 
