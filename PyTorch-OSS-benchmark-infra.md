@@ -18,7 +18,7 @@ At a high level, the PyTorch OSS benchmark infrastructure consists of 5 key comp
 4. **Exploration**. There are currently 3 way to explore the benchmark results:
     1. [HUD benchmark dashboards](https://hud.pytorch.org/benchmark/benchmark_list)
     2. [Flambeau PyTorch CI agent](https://hud.pytorch.org/flambeau)
-    3. [Python query API](https://github.com/pytorch/pytorch/wiki/PyTorch-OSS-benchmark-infra/_edit#experimental-query-api)
+    3. [Python query API](https://github.com/pytorch/pytorch/wiki/PyTorch-OSS-benchmark-infra#query-api)
 5. **Utilities**, such as:
     1. Bisection
     2. Regression notification with Grafana
@@ -255,7 +255,7 @@ To quickly explore the benchmark database, the recommended way is to use https:/
 For example, a prompt to list available benchmarks: [List all the benchmark names from different GitHub repositories from Jun 10th to Jun 16th, 2025. List each name only once](https://hud.pytorch.org/flambeau/s/2223c0cc-4a3c-42e8-9a77-bf2218d38a6e)
 
 ### Query API
-An experimental query API is available at `https://queries.clickhouse.cloud/run/84649f4e-52c4-4cf9-bd6e-0a105ea145c8` for querying benchmark results from the database. Please contact PyTorch Dev Infra (@huydhn) if you need credentials to access it:
+The query API is available at `https://queries.clickhouse.cloud/run/84649f4e-52c4-4cf9-bd6e-0a105ea145c8` for querying raw benchmark results from the database. Please contact PyTorch Dev Infra (@huydhn) if you need credentials to access it:
 
 ```
 import os
@@ -319,8 +319,6 @@ The list of available benchmarks at the moment are:
 
 Here is the Bento notebook N7397718 to illustrate some use cases from TorchInductor benchmark.
 
-
-
 ### Benchmark database
 The benchmark database on ClickHouse Cloud is accessible to all Metamates. We also provide a [ClickHouse MCP server](https://github.com/izaitsevfb/clickhouse-mcp) that you can install to access the database through AI agents like Claude Code. 
 
@@ -345,3 +343,14 @@ where
     and oss_ci_benchmark_v3.timestamp < 1733870813
     and oss_ci_benchmark_v3.timestamp > 1733784413
 ```
+
+## Utilities
+
+### Regression notification
+
+The alerts are currently created and maintained manually on https://pytorchci.grafana.net/alerting.  Each alert has 3 components:
+1. The SQL query to get the data from ClickHouse. The query interval is set on Grafana.
+2. An alert condition with a failure threshold
+3. The list of recipients who will receive the alert. They could be email, Slack msg, or a lambda for any custom logic such as creating GitHub issue like https://github.com/pytorch/alerting-infra/issues/557
+
+Check out https://github.com/pytorch/alerting-infra for more information.
