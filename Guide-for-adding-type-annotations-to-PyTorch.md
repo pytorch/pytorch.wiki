@@ -1,4 +1,4 @@
-The main goal of this page is to describe how to improve the type annotations in the PyTorch code base, to get to the point where `mypy` can be used to typecheck code that uses PyTorch. The tasks that need tackling are listed, and the workflow for picking up a task is described.
+The main goal of this page is to describe how to improve the type annotations in the PyTorch code base, to get to the point where `pyrefly` can be used to typecheck code that uses PyTorch. The tasks that need tackling are listed, and the workflow for picking up a task is described.
 
 ## Type checking with Pyrefly
 
@@ -12,7 +12,6 @@ lintrunner init
 # Run type checker in the pytorch/ directory (after `setup.py develop`)
 pyrefly check
 ```
-
 
 ## What we're aiming for
 
@@ -28,6 +27,40 @@ pyrefly check
 3. Stub files for the extension modules (e.g. `torch._C`).
 4. Good type annotation test coverage, by using `check_untyped_defs=True` for
    the test suite (or adding type annotations to tests).
+
+
+## Pyrefly Vs. MyPy
+ 
+### Type System
+
+Both tools implement Python's type system based on PEP 484 and subsequent typing PEPs, but there are subtle differences in
+their type inference algorithms and error reporting. Pyrefly aims for compatibility with Mypy's type checking semantics, but
+some edge cases may behave differently. The https://pyrefly.org/en/docs/migrating-from-mypy/ provides additional information
+about these differences.
+
+### Configuration
+
+Mypy uses mypy.ini, setup.cfg, or pyproject.toml for configuration, in PyTorch, Pyrefly uses a pyrefly.toml as a single configuration file responsible for type checking the entire project.
+
+### Error Suppressions
+
+While Mypy uses # type: ignore comments, Pyrefly supports both # type: ignore and its own # pyrefly: ignore syntax for more granular error suppression.
+
+Suppressions like this one:
+
+```bash
+pyrefly: ignore [bad-return]
+```
+
+Will only silence errors with that specific error code, while 
+
+```bash
+pyrefly: ignore
+```
+will silence any error type on the following line.
+
+
+
 
 
 Note that adding annotations to `caffe2/` is low-prio (it's a lot of work, and there's not much value in it), we recommend focusing on other tasks.
