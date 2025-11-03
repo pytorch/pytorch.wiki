@@ -6,7 +6,7 @@ Pyrefly is a static typechecker that works with Python 3.
 To use it, install the following dependencies:
 
 ```bash
-# Install dependencies (note: use pip - conda mypy likely won't work, see https://github.com/pytorch/pytorch/issues/39192)
+# Install dependencies (note: use pip - conda likely won't work, see https://github.com/pytorch/pytorch/issues/39192)
 lintrunner init 
 
 # Run type checker in the pytorch/ directory (after `setup.py develop`)
@@ -73,7 +73,7 @@ For issues with the current state of type annotations as well as TODO items grou
 The tracking issue for making code using PyTorch type-checkable is https://github.com/pytorch/pytorch/issues/16574. 
 
 
-### Setting up and checking mypy works
+### Setting up and checking pyrefly works
 
 Before starting, install pyrefly, build PyTorch with `python
 setup.py develop`, and run `pyrefly` in the root of the repo. This should give
@@ -87,7 +87,8 @@ In `pyrefly.toml` there's a long list of configuration options for specific modu
 `pyrefly check`, then errors should appear.
 
 
-Stub files (i.e. `.pyi` files), if they exist for the `.py` files you're working on, need to be moved to inline annotations first. When you move the types inline, that will "turn on type checking"; if the file is not ignored already and running mypy shows new errors, add an `ignore_errors=True` entry for it in `mypy.ini`, and fix the type errors in a _separate_ PR.
+Stub files (i.e. `.pyi` files), if they exist for the `.py` files you're working on, need to be moved to inline annotations first. When you move the types inline, that will "turn on type checking"; if the file is not ignored already and running pyrefly shows new errors, add the file to the `project-excludes` entry for it in `pyrefly.toml`, and fix the type errors in a _separate_ PR.
+
 
 ### Picking a task
 
