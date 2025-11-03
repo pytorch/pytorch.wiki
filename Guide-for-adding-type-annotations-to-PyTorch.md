@@ -1,19 +1,17 @@
 The main goal of this page is to describe how to improve the type annotations in the PyTorch code base, to get to the point where `mypy` can be used to typecheck code that uses PyTorch. The tasks that need tackling are listed, and the workflow for picking up a task is described.
 
-## Optional type checking with mypy
+## Type checking with Pyrefly
 
-Mypy is an optional static typechecker that works with Python 3.
+Pyrefly is a static typechecker that works with Python 3.
 To use it, install the following dependencies:
 
 ```bash
 # Install dependencies (note: use pip - conda mypy likely won't work, see https://github.com/pytorch/pytorch/issues/39192)
-pip install mypy mypy-extensions
+lintrunner init 
 
 # Run type checker in the pytorch/ directory (after `setup.py develop`)
-mypy
+pyrefly check
 ```
-
-Note that the minimum version of mypy that is supported is 0.770
 
 
 ## What we're aiming for
@@ -31,22 +29,6 @@ Note that the minimum version of mypy that is supported is 0.770
 4. Good type annotation test coverage, by using `check_untyped_defs=True` for
    the test suite (or adding type annotations to tests).
 
-`mypy.ini` does not get installed, it's only meant to facility development.
-Therefore the end state of `mypy.ini` should be minimal and not include any
-ignores, something like:
-
-```
-[mypy]
-warn_unused_configs = True
-warn_redundant_casts = True
-show_error_codes = True
-check_untyped_defs = True
-
-files =
-    torch,
-    test,
-    aten/src/ATen/function_wrapper.py
-```
 
 Note that adding annotations to `caffe2/` is low-prio (it's a lot of work, and there's not much value in it), we recommend focusing on other tasks.
 
@@ -60,37 +42,19 @@ The tracking issue for making code using PyTorch type-checkable is https://githu
 
 ### Setting up and checking mypy works
 
-Before starting, install mypy (0.770 or newer), build PyTorch with `python
-setup.py develop`, and run `mypy` in the root of the repo. This should give
+Before starting, install pyrefly, build PyTorch with `python
+setup.py develop`, and run `pyrefly` in the root of the repo. This should give
 output like:
 
 ```
 Success: no issues found in 969 source files
 ```
 
-In `mypy.ini` there's a long list of `ignore_missing_imports` and
-`ignore_errors` for specific modules or files. If you remove one and re-run
-`mypy`, then errors should appear. For example, deleting
+In `pyrefly.toml` there's a long list of configuration options for specific modules or files. If you remove one and re-run
+`pyrefly check`, then errors should appear.
 
-```
-[mypy-torch._C]
-ignore_missing_imports = True
-```
-
-will show (currently):
-
-```
-...
-torch/utils/data/_utils/signal_handling.py:39: error: Cannot find implementation or library stub for module named 'torch._C'  [import]
-Found 14 errors in 14 files (checked 969 source files)
-```
 
 Stub files (i.e. `.pyi` files), if they exist for the `.py` files you're working on, need to be moved to inline annotations first. When you move the types inline, that will "turn on type checking"; if the file is not ignored already and running mypy shows new errors, add an `ignore_errors=True` entry for it in `mypy.ini`, and fix the type errors in a _separate_ PR.
-
-_Note that mypy caching can be flaky, in particular removing
-`ignore_missing_imports` has a caching bug
-(https://github.com/python/mypy/issues/7777). If you don't see any errors
-appear, try `rm -rf .mypy_cache` and try again._
 
 ### Picking a task
 
