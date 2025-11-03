@@ -90,6 +90,11 @@ In `pyrefly.toml` there's a long list of configuration options for specific modu
 Stub files (i.e. `.pyi` files), if they exist for the `.py` files you're working on, need to be moved to inline annotations first. When you move the types inline, that will "turn on type checking"; if the file is not ignored already and running pyrefly shows new errors, add the file to the `project-excludes` entry for it in `pyrefly.toml`, and fix the type errors in a _separate_ PR.
 
 
+
+### Type Checking Questions:
+We're actively working to make typing better in PyTorch and would love to hear your feedback. Feel free to file a bug report on Github (https://github.com/facebook/pyrefly) or as a question on [discord](https://discord.gg/Cf7mFQtW7W)
+
+
 ### Picking a task
 
 Once the above works, pick a task by assigning yourself to the relevant issue.
