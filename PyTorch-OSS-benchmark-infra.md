@@ -345,12 +345,17 @@ where
 ```
 
 ## Benchmark UI Configuration
+
 ### Onboard Benchmark UI: minimum step
+You need to access to [pytorch/test-infra](https://github.com/pytorch/test-infra)
 
 * Add unique id (you define) for the benchmark in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx)
 * Add the benchmark list category in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx#L49), this pops the benchmark in [benchmark_list](https://hud.pytorch.org/benchmark/benchmark_list) and the benchmark list.
 
-
+For instance, onboard a benchmark `Torchao Awesome` with:
+* unique_benchmark_id: torchao_awesome_benchmark 
+* benchmarkName: `torchao_awesome`, the unique benchmark name stores in clichouse db  
+* Repo: “pytorch/ao”, the repo stores in clichouse db
 
 
 
