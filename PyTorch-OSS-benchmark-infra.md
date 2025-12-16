@@ -345,10 +345,7 @@ where
 ```
 
 ## Benchmark UI Configuration
-## Benchmark UI Configuration
-
-This document describes how to onboard a benchmark into the PyTorch Benchmark UI, from the minimum required setup to advanced customization of APIs and UI components.
-
+This section describes how to onboard a benchmark into the PyTorch Benchmark UI, from the minimum required setup to advanced customization of APIs and UI components.
 ---
 
 ## Onboarding a Benchmark (Minimum Setup)
