@@ -344,6 +344,17 @@ where
     and oss_ci_benchmark_v3.timestamp > 1733784413
 ```
 
+## Benchmark UI Configuration
+### Onboard Benchmark UI: minimum step
+
+* Add unique id (you define) for the benchmark in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx)
+* Add the benchmark list category in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx#L49), this pops the benchmark in [benchmark_list](https://hud.pytorch.org/benchmark/benchmark_list) and the benchmark list.
+
+
+
+
+
+
 ## Utilities
 
 ### Regression notification
