@@ -345,20 +345,129 @@ where
 ```
 
 ## Benchmark UI Configuration
+## Benchmark UI Configuration
 
-### Onboard Benchmark UI: minimum step
-You need to access to [pytorch/test-infra](https://github.com/pytorch/test-infra)
+This document describes how to onboard a benchmark into the PyTorch Benchmark UI, from the minimum required setup to advanced customization of APIs and UI components.
 
-* Add unique id (you define) for the benchmark in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx)
-* Add the benchmark list category in [benchmark_v3/configs/configurations.tsx](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx#L49), this pops the benchmark in [benchmark_list](https://hud.pytorch.org/benchmark/benchmark_list) and the benchmark list.
+---
 
-For instance, onboard a benchmark `Torchao Awesome` with:
-* unique_benchmark_id: torchao_awesome_benchmark 
-* benchmarkName: `torchao_awesome`, the unique benchmark name stores in clichouse db  
-* Repo: “pytorch/ao”, the repo stores in clichouse db
+## Onboarding a Benchmark (Minimum Setup)
 
+To onboard a benchmark with the **default dashboard components**, you need to be able to open a PR in  
+[pytorch/test-infra](https://github.com/pytorch/test-infra).
 
+This minimum setup allows your benchmark to appear in the benchmark list and render with the default UI. For advanced customization, see the **Advanced** section below.
 
+### Required Steps
+
+1. **Add a unique benchmark ID**
+
+   Define a unique benchmark ID in  
+   [`benchmark_v3/configs/configurations.tsx`](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx).
+
+2. **Add the benchmark to a category**
+
+   Add your benchmark to the appropriate benchmark list category in  
+   [`benchmark_v3/configs/configurations.tsx`](https://github.com/pytorch/test-infra/blob/main/torchci/components/benchmark_v3/configs/configurations.tsx#L49).
+
+   This makes the benchmark visible in:
+   - The [Benchmark List page](https://hud.pytorch.org/benchmark/benchmark_list)
+   - The benchmark selection UI
+
+### Example
+
+Onboarding a benchmark called **Torchao Awesome**:
+
+- **unique_benchmark_id**: `torchao_awesome_benchmark`
+- **benchmarkName**: `torchao_awesome`  
+  (This must match the benchmark name stored in the ClickHouse database)
+- **repo**: `pytorch/ao`  
+  (The repository name stored in the ClickHouse database)
+
+---
+
+## Advanced: Customizing Benchmark Results
+
+For benchmarks that require custom data fields or specialized UI rendering, you can define custom API fetchers and UI configurations.
+
+See the onboarding of  
+[TorchAoMicroAPIBenchmark](https://github.com/pytorch/test-infra/pull/7456)  
+as a complete example of customized API responses and UI configuration.
+
+---
+
+## Customized API Responses
+
+By default, the Benchmark UI uses standard queries to fetch benchmark data.  
+If your benchmark requires additional fields or custom query logic, you must implement a custom fetcher.
+
+### Relevant Fetchers
+
+- **MetadataQueryFetcher**  
+  [`fetchers.ts`](https://github.com/pytorch/test-infra/blob/main/torchci/lib/benchmark/api_helper/backend/dataFetchers/fetchers.ts#L39)  
+  - Used by the `list_metadata` API  
+  - Drives filter options in the benchmark dashboard
+
+- **BackendQueryFetchers**  
+  [`fetchers.ts`](https://github.com/pytorch/test-infra/blob/main/torchci/lib/benchmark/api_helper/backend/dataFetchers/fetchers.ts)  
+  - Used by the `get_time_series` API  
+  - Fetches the main benchmark data rendered in the UI
+
+- **BenchmarkListCommitFetcher**  
+  [`listCommitQueryBuilder.ts`](https://github.com/pytorch/test-infra/blob/main/torchci/lib/benchmark/api_helper/backend/dataFetchers/queryBuilderUtils/listCommitQueryBuilder.ts)  
+  - Used by both `list_commits` and `get_time_series` APIs  
+  - Returns commit lists for navigation and data filtering
+
+---
+
+### Setting Up a Custom QueryBuilder
+
+1. Follow the example of  
+   [`PytorchOperatorMicroBenchmarkDataFetcher`](https://github.com/pytorch/test-infra/blob/bc9276bd7fa6b2ee6a9628b8993cacfabe9a66ba/torchci/lib/benchmark/api_helper/backend/dataFetchers/queryBuilderUtils/benchmarkDataQueryBuilder.ts#L414).
+
+2. Implement:
+   - `addExtraInfos` if you need to return additional fields
+   - `addInnerWhereStatements` if you need custom filtering logic
+
+3. Register your fetcher in  
+   [`backend/dataFetchers/fetchers.ts`](https://github.com/pytorch/test-infra/blob/bc9276bd7fa6b2ee6a9628b8993cacfabe9a66ba/torchci/lib/benchmark/api_helper/backend/dataFetchers/fetchers.ts#L13)
+
+   Once registered, it will automatically be used by the `get_time_series` API.
+
+---
+
+## Customized UI Rendering
+
+If your benchmark:
+- Uses a customized API response, or
+- Requires specialized UI behavior
+
+you must configure predefined Benchmark UI configs.
+
+All UI configurations live under the **team folders** in:  
+[`torchci/components/benchmark_v3/configs`](https://github.com/pytorch/test-infra/tree/main/torchci/components/benchmark_v3/configs)
+
+---
+
+### Supported UI Customization Options
+
+#### Pages
+- Dashboard
+- Single Benchmark Page
+- Regression Page
+
+#### Components
+
+- **Table**
+  - Regression policy
+  - Column display names
+
+- **Time Series Chart**
+  - Regression policy
+  - Display name
+
+- **Logging Searcher**
+  - Search criteria configuration
 
 ## Utilities
 
