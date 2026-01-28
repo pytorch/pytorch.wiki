@@ -8,7 +8,7 @@ You should have
 
 ## Making your code change
 
-1. [Find or report](Finding-Or-Reporting-Issues) a new issue to work on. If your change is minor (like fixing a typo) feel free to skip this step. 
+1. [Find or report](Finding-Or-Reporting-Issues) a new issue to work on. If your change is minor (like fixing a typo) feel free to skip this step. If your PR doesn't not have an associated "actionable" issue, it WILL be closed without review by the maintainers.
 
 2. Create a new branch with `git fetch && git checkout -b <my-branch-name>` to start working on your change. 
    
@@ -22,7 +22,7 @@ You should have
     - If your changes are tracking an older version of PyTorch, rebase and push
      ```
      git pull --rebase upstream viable/strict 
-     git push -f
+     git push
      ```
 
 7. [Create a new Github PR](Create-a-Pull-Request) to propose changes from your fork into the official PyTorch repo.
