@@ -92,7 +92,7 @@ export DEBUG=1
 Install the dependencies required for development and to run CI checks locally.
 
 ```sh
-pip install expecttest pytest parameterized flake8 hypothesis pytest-cov pytest-xdist pytest-subtests pylint lintrunner ghstack beartype
+pip install expecttest pytest parameterized flake8 hypothesis pytest-cov pytest-xdist pytest-subtests pylint lintrunner ghstack
 lintrunner init
 ```
 
@@ -106,7 +106,7 @@ NOTE: [GitLens](https://gitlens.amod.io/)'s interactive rebase feature comes in 
 #### ONNX and ONNX Runtime
 
 ```sh
-pip install onnxruntime onnx
+pip install onnxruntime onnx onnxscript
 ```
 
 #### TorchVision
