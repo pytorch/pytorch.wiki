@@ -287,38 +287,11 @@ We highly recommend using [pytest to run tests selectively](https://docs.pytest.
 Note that you should use `python -m pytest` rather than calling `pytest` directly to make sure it uses your locally
 built version of PyTorch.
 
-Most relevant tests are in [test/onnx/](https://github.com/pytorch/pytorch/tree/onnx_ms_1/test/onnx).
-
-The most used test file is [test_pytorch_onnx_onnxruntime.py](https://github.com/pytorch/pytorch/blob/onnx_ms_1/test/onnx/test_pytorch_onnx_onnxruntime.py). The tests in this file generally:
-
-* Define a subclass of `torch.nn.Module`.
-* Define some inputs.
-* Call `self.run_test()` with the instantiated module and inputs.
-
-`run_test()` converts the module to ONNX and compares the output between PyTorch and ONNX Runtime.
-
-Tests added to `TestONNXRuntime` are automatically defined for all supported opset versions. Use the `-k` option in pytest to run the test you want.
-
-For example:
-
-```sh
-# run the `test_quantized_arithmetic_qfunctional` test
-python -m pytest test/onnx/test_pytorch_onnx_onnxruntime.py -k test_quantized_arithmetic_qfunctional
-```
-
-An example of adding unit tests for a new symbolic function: [Add binary_cross_entropy_with_logits op](https://github.com/pytorch/pytorch/pull/49675)
-
 You can use `pytest` to run tests in parallel and generate a coverage report.
 
 ```sh
-python -m pytest -n auto --cov --cov-report "xml:test/coverage.xml" test/onnx/test_pytorch_onnx_onnxruntime.py
+python -m pytest -n auto --cov --cov-report "xml:test/coverage.xml" test/onnx/
 ```
-
-# Dynamo exporter
-
-## Show diagnostics
-
-Set the environment variable `TORCH_LOGS="onnx_diagnostics"` to capture detailed diagnostics.
 
 # Links
 
@@ -328,22 +301,8 @@ Set the environment variable `TORCH_LOGS="onnx_diagnostics"` to capture detailed
 
 * User-facing doc: [docs/source/onnx.rst](https://github.com/pytorch/pytorch/blob/onnx_ms_1/docs/source/onnx.rst)
 * Python tests: [test/onnx/](https://github.com/pytorch/pytorch/tree/main/test/onnx)
-* More Python tests: [test/jit/test_onnx_export.py](https://github.com/pytorch/pytorch/tree/onnx_ms_1/test/jit/test_onnx_export.py)
 * Python code: [torch/onnx/](https://github.com/pytorch/pytorch/tree/main/torch/onnx)
 * C++ code: [torch/csrc/jit/passes/onnx/](https://github.com/pytorch/pytorch/tree/main/torch/csrc/jit/passes/onnx)
-
-## Decomposition and pre-dispatch
-
-https://github.com/pytorch/pytorch/issues/116684
-
-Pre-dispatch may skip functionalization
-
-## Features
-
-### Quantized model export
-
-To support quantized model export, we need to unpack the quantized tensor inputs and the PackedParam weights (<https://github.com/pytorch/pytorch/pull/69232>). We construct through `TupleConstruct` to have a 1-to-1 input mapping,
-so that we can use `replaceAllUsesWith` API for its successors. In addition, we support quantized namespace export, and the developers can add more symbolics for quantized operators conveniently in the current framework.
 
 ## Test dependencies
 
