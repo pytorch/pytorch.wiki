@@ -8,7 +8,7 @@ The code can be found at https://github.com/pytorch/test-infra/tree/main/torchci
 
 # PyTorchBot Help
 ```
-usage: @pytorchbot [-h] {merge,revert,rebase,label,drci} ...
+usage: @pytorchbot [-h] {merge,revert,rebase,label,drci,fix-lint} ...
 
 In order to invoke the bot on your PR, include a line that starts with
 @pytorchbot anywhere in a comment. That line will form the command; no
@@ -23,12 +23,13 @@ optional arguments:
   -h, --help            Show this help message and exit.
 
 command:
-  {merge,revert,rebase,label,drci}
+  {merge,revert,rebase,label,drci,fix-lint}
     merge               Merge a PR
     revert              Revert a PR
     rebase              Rebase a PR
     label               Add label to a PR
     drci                Update Dr. CI
+    fix-lint            Apply automated lint fixes to a PR
 ```
 ## Merge
 ```
@@ -90,6 +91,17 @@ The Dr. CI comment (the first comment left at the top of your PR) refreshes ~eve
 usage: @pytorchbot drci
 
 Update Dr. CI. Updates the Dr. CI comment on the PR in case it's gotten out of sync with actual CI results.
+```
+
+## Fix lint
+If the lint bot suggests automated fixes, you can ask pytorchbot to apply them to your PR.
+```
+usage: @pytorchbot fix-lint
+
+Apply automated lint patches to the PR.
+
+Example:
+  @pytorchbot fix-lint
 ```
 
 ## Cherry pick
