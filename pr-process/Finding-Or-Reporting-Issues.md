@@ -11,6 +11,17 @@ If you decide to help out, please leave a comment in the issue thread to start a
 ## Create a new issue
 Before filing a new issue, check if the problem has already been reported on the tracker. This will help you come up to speed on the latest state of the issue, and you might find a solution if it has been resolved! 
 
+## Reporting accuracy problems
+
+If your issue involves numerical differences — between PyTorch and another framework, between devices (CPU vs CUDA vs MPS), or between eager mode and `torch.compile` — please read the [Numerical Accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html) and [Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html) notes first.
+
+There are two kinds of accuracy problems:
+
+- **Incorrect results**: The output is demonstrably wrong (e.g., NaNs, training diverges, violates mathematical properties). Please explain what the correct result should be and why.
+- **Results differ from a reference**: The output differs from another implementation, device, or execution mode. Small floating-point differences are expected and not necessarily bugs. Please explain why the difference matters — for example, that it exceeds documented tolerances or causes a downstream failure.
+
+Note that certain inputs can result in undefined behavior — such as casting non-representable values (e.g., Inf and NaN) to integer types, or signed integer overflow. Results of these operations are unpredictable and may vary across devices, dtypes, or versions. Differences arising from undefined behavior are not bugs.
+
 ### Use issue templates
 If you don't see your bug/feature already reported, please open a [new issue](https://github.com/pytorch/pytorch/issues/new/choose). Choose a template that closely matches your proposal. Each template contains instructions and questions that make it easier for maintainers to review and triage.
 
