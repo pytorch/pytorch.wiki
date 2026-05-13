@@ -44,8 +44,8 @@ optional arguments:
                         @pytorchbot merge -f 'Minor update to fix lint. Expecting all PR tests to pass'
   -i, --ignore-current
                         Merge while ignore the currently failing jobs.  If there are no pending checks, use -f/--force since this will fail.
-  -r [{viable/strict,master}], --rebase [{viable/strict,master}]
-                        Rebase the PR to re run checks before merging.  Accepts viable/strict or master as branch options and will default to viable/strict if not specified.
+  -r [{viable/strict,main}], --rebase [{viable/strict,main}]
+                        Rebase the PR to re run checks before merging.  Accepts viable/strict or main as branch options and will default to viable/strict if not specified.
 ```
 ## Revert
 ```
@@ -133,7 +133,7 @@ See [Using Github label to control CI behavior on PR](https://github.com/pytorch
 # Land Checks
 Land checks offer extra validation to your PR by rebasing a copy of your changes on top of the latest `viable/strict` branch and ensuring they still pass pull + trunk workflows.
 
-Benefit: You get higher confidence that your PR won't have to be reverted after being merged into master!
+Benefit: You get higher confidence that your PR won't have to be reverted after being merged into main!
 
 Caveat: Slower merges: Once you run the merge command you'll still need to wait for the land checks branch to build and pass all checks
 
