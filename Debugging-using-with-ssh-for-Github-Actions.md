@@ -8,6 +8,32 @@
 This is the ARC-world equivalent of SSH-based GitHub Actions debugging: it lets oncalls
 and power users get a shell inside a running CI pod to investigate failures.
 
+## Alternative: reproduce a failure without pod access (`gpu-dev repro`)
+
+If you only need to *reproduce* a CI failure and don't strictly need a shell on the live
+runner pod, the Meta-internal `gpu-dev` tool can spin up a fresh GPU box, check out the
+failing ref, build it, run the failing test, and drop you in to fix it -- no kubectl/EKS
+access required, and the original CI job does not need to still be running:
+
+```
+gpu-dev repro <ref> <test-file> <test-id> --gpu-type <gpu-type>
+```
+
+For example:
+
+```
+gpu-dev repro 9082cdc0be87 test/inductor/test_torchinductor.py GPUTests.test_conv2d_backward_parametrized_dilation_2_stride_1_padding_1_kernel_1_channels_groups3_nhwc_False_cuda --gpu-type b200
+```
+
+`<ref>` accepts either a commit hash or a PR number (`pr/12345`). The build runs off-pod
+(~100s, then cached for everyone), so repeated repros of the same ref are fast. For the
+full feature set (sub-second reservations, the Python SDK, multinode `gpu-dev submit`), see
+the announcement: [Sub-second GPU-boxes on PyTorch viable/strict](https://fb.workplace.com/groups/gpudev/permalink/987777764242783)
+(Meta-internal).
+
+Use the `kubectl exec` flow below when you specifically need to inspect the live runner pod
+(its filesystem, processes, or in-flight state) rather than just reproduce the failure.
+
 ## Conditions & limitations
 
 - The job **must still be running** — you cannot access a pod for a finished job, since
