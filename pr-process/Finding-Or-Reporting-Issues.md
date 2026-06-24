@@ -1,10 +1,10 @@
 ## Finding Issues
 
-The majority of open source contributions come from people scratching their own itches. However, if you don't know what you want to work on, or are just looking to get more acquainted with the project, look through the [Issue Tracker](https://github.com/pytorch/pytorch/issues). The Issue Tracker lists open (and closed) bug reports or requests for new features. Issues that are confirmed by other contributors tend to be better to investigate. Every triaged issue contains [PyTorch AutoLabel Bot | labels] that provide more information about the reported problem.
+The majority of open source contributions come from people scratching their own itches. However, if you don't know what you want to work on, or are just looking to get more acquainted with the project, look through the [Issue Tracker](https://github.com/pytorch/pytorch/issues?q=is%3Aissue%20state%3Aopen%20label%3Aactionable). The Issue Tracker lists open (and closed) bug reports or requests for new features. Issues that are confirmed by other contributors tend to be better to investigate. Every triaged issue contains [PyTorch AutoLabel Bot | labels] that provide more information about the reported problem.
+
+- The ["actionable"](https://github.com/pytorch/pytorch/issues?q=is%3Aissue%20state%3Aopen%20label%3Aactionable) label denotes issues that have a solution identified but not yet implemented. ONLY issues with this label are guaranteed that a maintainer will review the corresponding PR, as a new contributor, you should not send a PR for any issue without this label.
 
 - The ["good first issue"](https://github.com/pytorch/pytorch/labels/good%20first%20issue) label indicates issues that should feel approachable to fix, and typically don't need wide-ranging changes in the codebase (feel free to leave a comment if you think the classification no longer applies).
-
-- The ["actionable"](https://github.com/pytorch/pytorch/labels/actionable) label denotes issues that have a solution identified but not yet implemented. 
 
 If you decide to help out, please leave a comment in the issue thread to start a conversation with us.
 
