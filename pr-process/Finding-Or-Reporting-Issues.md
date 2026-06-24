@@ -35,7 +35,7 @@ Once an issue is raised, someone from the PyTorch Triaging team will take a look
 
 <!-- Source: https://github.com/pytorch/pytorch/wiki/%5BDraft%5D-The-PyTorch-Contribution-Process#contributing-faq -->
 
-No, but please leave a note on the issue when working on it so others are aware. 
+No, but make sure it is "actionable" and leave a note on the issue when working on it so others are aware. 
 
 We don't "lock" issues and only allow a single person to work 
 on them. Even if an issue is assigned you are free to work on it and submit a 
