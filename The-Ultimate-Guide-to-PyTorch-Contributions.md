@@ -56,6 +56,9 @@ We welcome ideas for new features in PyTorch! A great way to share it with the c
 <summary><b>Submitting Pull Requests</b></summary>
 Fixing existing issues or implementing new features require changes to the codebase. We accept new code contributions via Github Pull Requests. We can't accept any changes unless you sign the <a href="https://github.com/pytorch/pytorch/issues/85559">PyTorch Contributors License Agreement</a>. You will need to set up your developer environment, find an issue to work upon, and submit your changes for review. The <a href="#getting-started-with-pull-requests">PR guide</a> below contains resources for you to start submitting your changes to PyTorch.
 
+<b>Important</b>: Only PRs that address issues labeled actionable will be considered for review. PRs for non-actionable issues will be closed without. If the issue you want to work on is not yet marked actionable, please engage on the issue first to help move it to that state before submitting a PR.
+
+
 </details>
 
 <details>
@@ -84,7 +87,7 @@ Here are some resources for developing PyTorch docs:
 ## Getting Started with Pull Requests
 Here are some resources that can help you contribute pull requests.
 
-While you can use any tool you want to work on a PR (including AI coding tools, fuzzers, linters), the PR being submitted is your own responsibility and must follow the appropriate coding practices within our codebase. Maintainers will not review the PR until it is following common coding practices inside the codebase (described below) and will deal with repeated, low quality PR, similarly to spam on the repo. When in doubt about anything, please ask on the issue for guidance.
+While you can use any tool you want to work on a PR (including AI coding tools, fuzzers, linters), the PR being submitted is your own responsibility and must follow the appropriate coding practices within our codebase. Maintainers will not review the PR if it is not associated with an issue with the [`actionable`](https://github.com/pytorch/pytorch/issues?q=is%3Aissue%20state%3Aopen%20label%3Aactionable) label and until it is following common coding practices inside the codebase (described below) and will deal with repeated, low quality PR, similarly to spam on the repo. When in doubt about anything, please ask on the issue for guidance.
 
 ### Familiarize yourself with the codebase
 - [[Core Frontend Onboarding]]
