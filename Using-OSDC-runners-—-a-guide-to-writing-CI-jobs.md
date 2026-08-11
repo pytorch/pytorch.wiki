@@ -1,0 +1,232 @@
+# Using OSDC runners — a guide to writing CI jobs
+
+OSDC runners are PyTorch's EKS-hosted self-hosted GitHub Actions runners, also known as ARC (Actions
+Runner Controller), operated from [`pytorch/ci-infra`](https://github.com/pytorch/ci-infra). This guide
+covers how to target them from a workflow: picking a runner, writing the job, building images, and the
+constraints to design around.
+
+## Mental model
+
+An OSDC runner is an **ephemeral Kubernetes pod** on an EKS node. Targeting one is two decisions:
+
+1. **Hardware**, chosen by the runner *label* (`mt-l-x86…`). The label is the only thing that decides
+   vCPU, RAM, GPU and disk.
+2. **Software**, which comes entirely from **a container image you provide**. The runner pod ships only
+   the actions-runner agent: no preinstalled toolchain, no system python, cuda, compilers or git-lfs, and
+   **no host docker daemon**. Whatever your job needs must be in the image you name, and to *build* an
+   image you use the remote BuildKit service described in §5, not `docker build`.
+
+Everything else below follows from those two facts.
+
+---
+
+## 1. Quick start with `linux_job_v3`
+
+For most jobs, call the reusable
+[`linux_job_v3.yml`](https://github.com/pytorch/test-infra/blob/main/.github/workflows/linux_job_v3.yml)
+rather than writing the pod plumbing yourself. It handles checkout, the container, AWS credentials and
+artifact upload. You supply a **runner label**, a **container image** and a **script**:
+
+```yaml
+jobs:
+  my-build:
+    uses: pytorch/test-infra/.github/workflows/linux_job_v3.yml@main
+    with:
+      runner: mt-l-x86iavx512-8-64                 # OSDC label → 8 vCPU / 64 GiB
+      docker-image: ghcr.io/pytorch/my-ci-image:latest   # prebuilt, pullable image
+      timeout: 60
+      submodules: recursive
+      script: |
+        python -m pip install -e .
+        pytest test/
+```
+
+For a GPU job, set `gpu-arch-type: cuda` and pick a GPU label. The container then gets `--gpus all`
+automatically:
+
+```yaml
+  my-gpu-test:
+    uses: pytorch/test-infra/.github/workflows/linux_job_v3.yml@main
+    with:
+      runner: mt-l-x86aavx2-29-113-a10g            # 1× A10G
+      gpu-arch-type: cuda
+      gpu-arch-version: "12.4"
+      docker-image: ghcr.io/pytorch/my-cuda-image:latest
+      script: pytest test/ -m gpu
+```
+
+Common inputs: `runner`, `docker-image`, `gpu-arch-type`/`gpu-arch-version`, `script`, `timeout`,
+`repository`, `ref`, `submodules`, `download-artifact`, `upload-artifact`, `upload-artifact-to-s3`,
+`secrets-env`. If you omit `docker-image` it defaults to `pytorch/almalinux-builder:<arch>`.
+
+## 2. Standalone pattern
+
+If your job doesn't fit the single-container shape of `linux_job_v3`, write it directly against a raw ARC
+label plus a `container:` block:
+
+```yaml
+jobs:
+  build:
+    runs-on: mt-l-x86iavx512-16-128                # OSDC label
+    container:
+      image: ghcr.io/pytorch/my-ci-image:latest    # your image = your toolchain
+      options: --gpus all                          # only for GPU labels
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - run: python -m pip install -e . && pytest test/
+```
+
+Rules for the standalone pattern:
+
+- **No host docker.** You cannot run `docker build` or `docker pull` on the node. Put everything in
+  `container.image` and build new images with BuildKit, as described in §5. This is the most common
+  breakage when porting a job from EC2.
+- **Avoid `sudo` and job-time package installs.** Bake everything the job needs into the image rather
+  than running `yum install` or `apt-get install` from a step. `sudo` may not even be present in your
+  image.
+- **No relative action paths.** `uses: ./.github/actions/foo` does not resolve; see §6 #6. Reference
+  actions by their full `owner/repo/.github/actions/<name>@ref` path instead.
+- **AWS is already available.** The pod holds the `role/arc` identity via OIDC, so use it directly rather
+  than adding `configure-aws-credentials` with an EC2 host role. See §4 for how this behaves on fork PRs.
+
+## 3. Picking a runner label
+
+### How to read a label
+
+See [`runner_naming_convention.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/docs/runner_naming_convention.md)
+for the authoritative grammar:
+
+`[c-]{provider}-[rel-]l-[b]{arch}{vendor}{features}-{vcpu}-{memory}[-{gpu}[-{count}]]`
+
+- `mt-` = Meta, the live production prefix, so **production jobs must use `mt-l-…`**. `lf-` =
+  LinuxFoundation clusters, `c-mt-` = staging and canary.
+- `rel-` = release-runner pool. `b` = bare metal, meaning a whole node with no bin-packing.
+- `arch` is `x86` or `arm64`. `vendor` is `i` for Intel-ISA, `a` for AMD-ISA, `g2`/`g3`/`g4` for Graviton
+  generation. `features` is `avx2`, `avx512` or `amx`. `{vcpu}-{memory}` is vCPU count and **GiB**. A GPU
+  suffix is `t4`, `a10g`, `l4`, `a100` or `h100`, plus a count.
+
+For example, `mt-l-x86aavx2-29-113-a10g` is Meta, Linux, x86 AMD-ISA AVX2, 29 vCPU, 113 GiB, 1× A10G.
+
+### Where the labels come from
+
+| Question | Source of truth |
+|---|---|
+| What labels exist, and what hardware does each get? | [`osdc/modules/arc-runners/defs/`](https://github.com/pytorch/ci-infra/tree/main/osdc/modules/arc-runners/defs) and `arc-runners-h100`, one YAML per label with `instance_type`, `vcpu`, `memory`, `disk_size` and `gpu` |
+| Which of them are live in a given cluster? | [`osdc/clusters.yaml`](https://github.com/pytorch/ci-infra/blob/main/osdc/clusters.yaml) |
+| Which OSDC label replaces EC2 label X? | [`pytorch/pytorch:.github/arc.yaml`](https://github.com/pytorch/pytorch/blob/main/.github/arc.yaml) → `runner_mapping`, applied by `.github/scripts/map_ec2_to_arc.py` |
+
+Common mappings, with the full list in `arc.yaml`:
+
+| EC2 label | OSDC label | Hardware |
+|---|---|---|
+| `linux.2xlarge` | `mt-l-x86iavx512-8-64` | 8 vCPU / 64Gi / 200G |
+| `linux.4xlarge` | `mt-l-x86iavx512-16-128` | 15 vCPU / 116Gi / 300G |
+| `linux.12xlarge` | `mt-l-x86iavx512-48-384` | 46 vCPU / 350Gi / 600G |
+| `linux.arm64.m7g.4xlarge` | `mt-l-arm64g3-16-62` | 15 vCPU / 56Gi / 256G |
+| `linux.g5.4xlarge.nvidia.gpu` | `mt-l-x86aavx2-29-113-a10g` | 1× A10G, 29 vCPU / 113Gi |
+| `linux.aws.h100` | `mt-l-x86iamx-22-225-h100` | 1× H100, 22 vCPU / 225Gi |
+
+### Special cases
+
+- **`-fab` H100 variants.** Every H100 label has a `-fab` counterpart: `l-x86iamx-22-225-h100-fab`,
+  `…-44-450-h100-fab-2`, `…-88-900-h100-fab-4` and `l-bx86iamx-176-1800-h100-fab-8`. These are the same
+  hardware with IMEX channels configured.
+- **`rel-` release pool.** `rel-l-x86iavx512-44-340` and `rel-l-arm64g3-44-340` are reserved for building
+  release artifacts such as wheels, and live in a protected runner group rather than the general pool.
+  Don't point an ordinary job at them; contact the Dev Infra team if you need access.
+- **Non-OSDC runners are unchanged.** Labels with no OSDC equivalent, such as ROCm, XPU and TPU, map to
+  themselves in `arc.yaml`, so those jobs keep running exactly where they do today.
+
+## 4. Fork PRs and OIDC
+
+OSDC jobs get AWS access by assuming `arn:aws:iam::308535385114:role/arc` through GitHub OIDC, which
+requires a **writable OIDC token** (`permissions: id-token: write`). GitHub treats fork PRs differently,
+and that changes what a job can do:
+
+| | Same-repo PR or push | Fork PR |
+|---|---|---|
+| `id-token: write` (OIDC token) | granted | **withheld**, no token can be minted |
+| Repo secrets | available | **not exposed** |
+| Can assume `role/arc` | yes | **no**, `configure-aws-credentials` fails |
+
+For that reason
+[`linux_job_v3`](https://github.com/pytorch/test-infra/blob/main/.github/workflows/linux_job_v3.yml)
+marks its "Configure AWS credentials" step **`continue-on-error: true`**: on a fork PR the assume-role
+step fails and the job continues *without* AWS credentials. The practical consequences:
+
+- **Uploading artifacts or docs to S3 does not work on fork PRs**, which covers `upload-artifact-to-s3`
+  and doc-preview upload. Use GitHub-native `upload-artifact` if the artifact must survive on a fork PR.
+- **Any step that needs `role/arc`, a registry push or a secret will fail or be skipped on a fork PR.**
+  Gate those steps on `github.event.pull_request.head.repo.fork == false`, or move image builds and
+  pushes to a same-repo trigger such as `push` or a `workflow_run` after merge.
+- If you need to run privileged work against fork-PR *content*, use a `pull_request_target` workflow with
+  care. It runs with the base repository's token and secrets against fork code, which is easy to turn
+  into a security hole, so restrict it to trusted steps that never execute fork code, such as labeling.
+
+## 5. Building a Docker image with BuildKit
+
+This section applies only if your job builds an image rather than pulling one.
+
+There is no docker daemon on an OSDC runner, so `docker build` fails. OSDC instead runs a per-architecture
+remote `buildkitd`, documented in the
+[buildkit module](https://github.com/pytorch/ci-infra/blob/main/osdc/modules/buildkit/README.md), which you
+drive through the canonical helper
+[`pytorch/.github/scripts/build_with_remote_buildkit.sh`](https://github.com/pytorch/pytorch/blob/main/.github/scripts/build_with_remote_buildkit.sh).
+The helper registers the remote builder for the pod's architecture and runs whatever build command you
+hand it, retrying the connection failures a cold builder pool produces. Vendor the helper rather than
+re-implementing it.
+
+```yaml
+      - name: Build & push
+        run: |
+          bash .github/scripts/build_with_remote_buildkit.sh \
+            docker buildx build --platform linux/amd64 \
+              -t ghcr.io/pytorch/my-ci-image:${{ github.sha }} \
+              --push .                              # --push, NOT --load (no local daemon to load into)
+```
+
+The helper wraps any command, not only `buildx`; pytorch/pytorch passes
+`make -f docker.Makefile "${BUILD_IMAGE_TYPE}-image"`. BuildKit allows roughly 120 minutes per build, so
+set the job `timeout` above that if you build large images.
+
+## 6. Constraints and gotchas
+
+1. **You must supply a prebuilt, pullable image.** Build new images with BuildKit, as described in §5.
+   There is no host `docker build`, and job-time package installs such as `sudo yum install` belong in
+   the image instead.
+2. **Size the label by what the job needs**, not by the name of the EC2 runner it used to run on. The
+   EC2-to-ARC translation is not 1:1 on RAM. Read the runner defs and pick the RAM and GPU you need.
+3. **Machine-wide CPU counts are misleading.** `std::thread::hardware_concurrency()`, `os.cpu_count()`
+   and `multiprocessing.cpu_count()` report the node's CPUs, not the pod's cpuset, for example 192
+   rather than 16. Pin thread counts explicitly, or use an affinity-aware call such as `nproc` or
+   `len(os.sched_getaffinity(0))`.
+4. **Linux only.** There is no Windows or macOS, and no ROCm, XPU or TPU on OSDC; those stay on their
+   partner clouds.
+5. **Fork PRs have no OIDC token and no secrets.** See §4.
+6. **No relative action paths.** `uses: ./.github/actions/<name>` fails even with the repository checked
+   out at the workspace root, because the ARC Kubernetes hook copies the workspace into the job
+   container and the runner process itself never sees the checkout. The symptom is
+   `Can't find 'action.yml'` *after* a successful checkout. Use
+   `uses: <owner>/<repo>/.github/actions/<name>@<ref>` instead, which fetches the action from GitHub.
+   The action then comes from `<ref>` rather than the PR's own checkout, so a PR that changes an action
+   must point the ref at its own branch to test it.
+7. **`container.image` cannot read `secrets` or `env`.** Only `github`, `needs`, `strategy`, `matrix`,
+   `vars` and `inputs` are allowed there, so `image: ${{ inputs.docker-image }}` works but
+   `image: ${{ secrets.X }}` fails at startup with "context not available". For a private image, put the
+   credentials in `container.credentials`, which does allow `secrets`. Likewise `uses:` is always
+   literal: you cannot template the action or its `@ref`.
+
+---
+
+## Appendix: sources
+
+Where the information above comes from. These are primarily of interest to the Dev Infra team; link to
+them rather than re-deriving their contents.
+
+- Runner naming convention — [`osdc/docs/runner_naming_convention.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/docs/runner_naming_convention.md)
+- Deployed runner defs — [`osdc/modules/arc-runners/defs/`](https://github.com/pytorch/ci-infra/tree/main/osdc/modules/arc-runners/defs) and `arc-runners-h100`
+- Which labels are live per cluster — [`osdc/clusters.yaml`](https://github.com/pytorch/ci-infra/blob/main/osdc/clusters.yaml)
+- Runner image pinning — [`osdc/docs/runner-image-autoresolve.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/docs/runner-image-autoresolve.md)
+- BuildKit service — [`osdc/modules/buildkit/README.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/modules/buildkit/README.md)
+- Reusable workflow — [`test-infra/.github/workflows/linux_job_v3.yml`](https://github.com/pytorch/test-infra/blob/main/.github/workflows/linux_job_v3.yml)
