@@ -185,24 +185,67 @@ This section applies only if your job builds an image rather than pulling one.
 
 There is no docker daemon on an OSDC runner, so `docker build` fails. OSDC instead runs a per-architecture
 remote `buildkitd` in every cluster, reachable at `tcp://buildkitd-amd64.buildkit:1234` and
-`tcp://buildkitd-arm64.buildkit:1234`, which you drive through the canonical helper
-[`pytorch/.github/scripts/build_with_remote_buildkit.sh`](https://github.com/pytorch/pytorch/blob/main/.github/scripts/build_with_remote_buildkit.sh).
-The helper registers the remote builder for the pod's architecture and runs whatever build command you
-hand it, retrying the connection failures a cold builder pool produces. Vendor the helper rather than
-re-implementing it.
+`tcp://buildkitd-arm64.buildkit:1234`. Drive it through test-infra's composite action, which registers the
+builder for the runner's architecture and retries the connection failures a cold builder pool produces:
 
 ```yaml
       - name: Build & push
-        run: |
-          bash .github/scripts/build_with_remote_buildkit.sh \
-            docker buildx build --platform linux/amd64 \
-              -t ghcr.io/pytorch/my-ci-image:${{ github.sha }} \
-              --push .                              # --push, NOT --load (no local daemon to load into)
+        uses: pytorch/test-infra/.github/actions/docker-build-remote-buildkit@main
+        with:
+          context: ./docker
+          tags: ghcr.io/pytorch/my-ci-image:${{ github.sha }}
+          push: true          # --push, never --load: there is no local daemon to load into
 ```
 
-The helper wraps any command, not only `buildx`; pytorch/pytorch passes
-`make -f docker.Makefile "${BUILD_IMAGE_TYPE}-image"`. BuildKit allows roughly 120 minutes per build, so
-set the job `timeout` above that if you build large images.
+If your build is driven by a script or a make target rather than a direct `buildx` call, pass the whole
+command instead of the buildx inputs. The command owns its own tags and `--push`:
+
+```yaml
+        with:
+          command: .ci/docker/manywheel/build.sh manylinux2_28-builder:cpu
+```
+
+Do not use `docker/setup-buildx-action`, and do not pass `--bootstrap`: both run
+`buildx inspect --bootstrap`, whose short connect timeout expires on a cold builder pool before the
+autoscaler can add a builder. The action's
+[README](https://github.com/pytorch/test-infra/tree/main/.github/actions/docker-build-remote-buildkit)
+covers the remaining inputs.
+
+### Make sure the image exists before you use it
+
+**Never assume the image is there.** Check the registry first and build it only if it is missing, so the
+job is correct whether or not something else already built it:
+
+```yaml
+      - name: Resolve the image, building it if it is missing
+        id: image
+        run: |
+          set -euo pipefail
+          # A content-addressed tag: "exists" then means exactly the right image,
+          # which a mutable tag like :latest can never guarantee.
+          TAG="ghcr.io/pytorch/my-ci-image:$(git rev-parse HEAD:docker)"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          # Registry-side inspect; no local daemon needed.
+          if docker buildx imagetools inspect "${TAG}" >/dev/null 2>&1; then
+            echo "exists=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "exists=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build the image
+        if: steps.image.outputs.exists == 'false'
+        uses: pytorch/test-infra/.github/actions/docker-build-remote-buildkit@main
+        with:
+          context: ./docker
+          tags: ${{ steps.image.outputs.tag }}
+          push: true
+```
+
+The build step only returns once the push has completed, so anything after it can use
+`steps.image.outputs.tag` safely. What not to do: start a job that pulls an image some other workflow is
+still building, and retry the pull until it appears. That either fails on a missing manifest or silently
+runs against a stale image, and it is why the check above resolves a content-addressed tag rather than a
+floating one.
 
 ## 6. Constraints and gotchas
 
@@ -226,7 +269,13 @@ set the job `timeout` above that if you build large images.
    `uses: <owner>/<repo>/.github/actions/<name>@<ref>` instead, which fetches the action from GitHub.
    The action then comes from `<ref>` rather than the PR's own checkout, so a PR that changes an action
    must point the ref at its own branch to test it.
-7. **`container.image` cannot read `secrets` or `env`.** Only `github`, `needs`, `strategy`, `matrix`,
+7. **Path expressions return host paths, not container paths.** `${{ runner.temp }}` and
+   `${{ github.workspace }}` evaluate to the runner's own filesystem (`/home/runner/_work/...`),
+   while your job sees the container mount (`/__w/...`). Passing one of those expressions to a
+   command running in the container gives "path not found" for a file you just created. Use the
+   `$RUNNER_TEMP` and `$GITHUB_WORKSPACE` environment variables instead, or write the path to a step
+   output and reference that.
+8. **`container.image` cannot read `secrets` or `env`.** Only `github`, `needs`, `strategy`, `matrix`,
    `vars` and `inputs` are allowed there, so `image: ${{ inputs.docker-image }}` works but
    `image: ${{ secrets.X }}` fails at startup with "context not available". For a private image, put the
    credentials in `container.credentials`, which does allow `secrets`. Likewise `uses:` is always
@@ -244,5 +293,6 @@ them rather than re-deriving their contents.
 - Which labels are live per cluster — [`osdc/clusters.yaml`](https://github.com/pytorch/ci-infra/blob/main/osdc/clusters.yaml)
 - Runner image pinning — [`osdc/docs/runner-image-autoresolve.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/docs/runner-image-autoresolve.md)
 - BuildKit service — [`osdc/modules/buildkit/README.md`](https://github.com/pytorch/ci-infra/blob/main/osdc/modules/buildkit/README.md)
+- Image build action — [`test-infra/.github/actions/docker-build-remote-buildkit`](https://github.com/pytorch/test-infra/tree/main/.github/actions/docker-build-remote-buildkit)
 - EC2 to OSDC label mapping — [`pytorch/pytorch:.github/arc.yaml`](https://github.com/pytorch/pytorch/blob/main/.github/arc.yaml)
 - Reusable workflow — [`test-infra/.github/workflows/linux_job_v3.yml`](https://github.com/pytorch/test-infra/blob/main/.github/workflows/linux_job_v3.yml)
