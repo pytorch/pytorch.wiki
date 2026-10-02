@@ -1,1 +1,0 @@
-This page is deprecated. Please visit [Dev Infra Office Hours](https://github.com/pytorch/pytorch/wiki/Dev-Infra-Office-Hours) instead
