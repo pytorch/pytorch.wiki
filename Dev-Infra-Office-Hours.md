@@ -1,1 +1,0 @@
-_This page is now deprecated: Office hours are no longer held by the Dev Infra team_
