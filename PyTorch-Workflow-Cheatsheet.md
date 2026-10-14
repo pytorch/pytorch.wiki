@@ -5,7 +5,7 @@ This is a quick cheatsheet of common operations PyTorch developers use.
 ### Developing a new feature
 
 ```
-git checkout upstream/viable/strict
+git checkout upstream viable/strict
 git branch my-awesome-feature
 git checkout my-awesome-feature
 ```
